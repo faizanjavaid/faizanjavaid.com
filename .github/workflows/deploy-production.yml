@@ -82,6 +82,6 @@ jobs:
           port="${DEPLOY_PORT:-22}"
           rsync -azs --delay-updates \
             -e "ssh -i ~/.ssh/production_key -p $port -o BatchMode=yes -o StrictHostKeyChecking=yes" \
-            assets index.html contact.php favicon.ico robots.txt sitemap.xml \
+            .htaccess assets index.html contact.php favicon.ico robots.txt sitemap.xml \
             "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
 
