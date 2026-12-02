@@ -46,6 +46,14 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- Background glow ---------- */
+.case-study { max-width: 760px; padding-block: 48px 72px; }
+.case-study article, .case-study section, .case-study nav, .case-study > p { margin-block: 24px; }
+.case-study h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; margin-bottom: 12px; }
+.case-study h2 { margin-bottom: 8px; }
+.case-study ul { padding-left: 1.25rem; }
+.case-study a, .work-card a { color: #a6bfff; text-decoration: underline; }
+.work-card a { display: inline-block; margin-top: 12px; }
+
 .bg-glow {
   position: fixed;
   border-radius: 50%;
