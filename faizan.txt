@@ -1,0 +1,26 @@
+I’m a **Senior Full-Stack & AI Application Developer** specializing in building modern web, mobile, SaaS, and AI-powered business applications.
+
+My core development stack includes **Laravel, PHP, Flutter, MySQL, JavaScript, REST APIs, and modern frontend technologies**, combined with AI technologies such as **OpenAI, Claude, Gemini, LLM APIs, AI agents, RAG, vector search, and local AI models**.
+
+I help businesses build more than traditional software. I develop intelligent applications that can **understand data, automate workflows, communicate with users, analyze documents, generate content, assist employees, and make existing business systems smarter using AI**.
+
+### AI Solutions I Can Build
+
+* AI-powered SaaS platforms
+* Custom AI chatbots and assistants
+* AI agents for business automation
+* AI-powered CRM and lead management
+* RAG-based knowledge systems
+* Document analysis and intelligent search
+* AI customer support systems
+* AI integrations with existing Laravel applications
+* OpenAI / Claude / Gemini API integrations
+* Local LLM solutions using Ollama
+* AI-powered reporting and data analysis
+* Automated content generation and classification
+* Tool-calling AI agents connected to APIs and databases
+* Custom AI workflows for internal business operations
+
+Alongside AI development, I have extensive experience building complete platforms including **multi-vendor marketplaces, delivery systems, restaurant management platforms, ride-hailing applications, job portals, fintech systems, lead management platforms, and mobile applications**.
+
+My goal is to combine **solid software engineering with practical AI**, building systems that solve real business problems instead of adding AI simply as a feature.
