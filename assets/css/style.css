@@ -391,7 +391,7 @@ a { color: inherit; text-decoration: none; }
   max-width: 920px;
   margin: 0 auto;
 }
-.stack-col h4 {
+.stack-col h3 {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   text-transform: uppercase;
