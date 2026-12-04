@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Evaluate a RAG Assistant | Faizan Javaid</title>
+  <meta name="description" content="A practical checklist for testing retrieval, source citations, permissions, and unanswered questions in a RAG assistant.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/rag-evaluation-guide.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+</head>
+<body>
+  <main class="container case-study">
+    <nav aria-label="Portfolio navigation"><a href="/#services">← Back to services</a></nav>
+    <article>
+      <header>
+        <p class="eyebrow">Technical guide · Faizan Javaid</p>
+        <h1>How to Evaluate a RAG Assistant</h1>
+        <p>A practical checklist for testing retrieval, source citations, permissions, and unanswered questions in a RAG assistant.</p>
+      </header>
+      <section>
+        <h2>Build a representative test set</h2>
+        <p>Start with common questions, ambiguous questions, and questions the documents cannot answer. Record the source passage and expected answer for each answerable example. Include recently updated documents and questions that require more than one source.</p>
+      </section>
+      <section>
+        <h2>Test retrieval and answers separately</h2>
+        <p>First check whether the correct passage appears among the retrieved results. Then check whether the answer follows those passages and whether each citation supports its claim. This helps isolate retrieval problems from answer generation problems.</p>
+      </section>
+      <section>
+        <h2>Check permissions and regressions</h2>
+        <p>Run the same questions as users with different access levels. Include outdated or contradictory documents, and verify that the assistant can say when it lacks enough evidence. Keep the test set and rerun it after changes to documents, retrieval, prompts, or models.</p>
+      </section>
+    </article>
+    <nav aria-label="Related RAG resources">
+      <h2>Related resources</h2>
+      <ul>
+        <li><a href="/work/rag-knowledge-assistant.html">RAG Knowledge Assistant case study</a></li>
+        <li><a href="/work/rag-development.html">Explore custom RAG development</a></li>
+      </ul>
+    </nav>
+    <p><a href="/#contact">Discuss your RAG project</a></p>
+  </main>
+</body>
+</html>
