@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profit Margin &amp; Markup Calculator | Faizan Javaid</title>
+  <meta name="description" content="See how much you earn per sale and compare profit as a percentage of price and cost.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/profit-margin.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Profit Margin &amp; Markup Calculator</h1>
+    <p>See how much you earn per sale and compare profit as a percentage of price and cost.</p>
+    <form id="tool" data-tool="margin" autocomplete="off" onsubmit="return false">
+      <label>Cost per unit
+        <input name="cost" inputmode="decimal" maxlength="20" required>
+      </label>
+      <label>Selling price per unit
+        <input name="price" inputmode="decimal" maxlength="20" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A product that costs 60 and sells for 100 earns 40. Divide by the selling price for a 40% margin, or by cost for a 66.67% markup.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency and up to two decimal places. Include costs you want counted per sale. Fixed overhead is excluded. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

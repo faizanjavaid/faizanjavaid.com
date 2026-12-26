@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break-Even Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find how many sales cover your fixed costs for a month, a launch or a project.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/break-even.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Break-Even Calculator</h1>
+    <p>Find how many sales cover your fixed costs for a month, a launch or a project.</p>
+    <form id="tool" data-tool="breakEven" autocomplete="off" onsubmit="return false">
+      <label>Fixed costs for the period
+        <input name="fixed" inputmode="decimal" maxlength="20" required>
+      </label>
+      <label>Variable cost per sale
+        <input name="cost" inputmode="decimal" maxlength="20" required>
+      </label>
+      <label>Selling price per unit
+        <input name="price" inputmode="decimal" maxlength="20" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With 1,000 in fixed costs and 30 left over per sale, 33 sales cover 990. You need 34 whole sales to break even.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency and up to two decimal places. This assumes constant prices and costs per sale. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

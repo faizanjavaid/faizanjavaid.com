@@ -1,0 +1,17 @@
+.tools { max-width: 800px; padding: 36px 22px 72px; }
+.tools nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.tools a { color: #acc6ff; text-decoration: underline; text-underline-offset: 4px; }
+.tools h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 40px 0 16px; }
+.tools h2 { font-size: 1.25rem; margin-block: 30px 8px; }
+.tools p { color: #bac6db; }
+.tools form, .tool-list li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-top: 18px; }
+.tool-list { list-style: none; }
+.tool-list a { font-weight: 700; font-size: 1.15rem; }
+.tools label { display: block; margin-bottom: 16px; font-weight: 600; }
+.tools :is(input, select, textarea) { display: block; width: 100%; padding: 12px; margin-top: 6px; font: 1rem var(--font-mono); background: var(--bg); border: 1px solid #556480; border-radius: 8px; color: var(--text); }
+.tools textarea { resize: vertical; }
+.tools button { padding: 12px 18px; font: inherit; font-weight: 600; color: white; background: #385ba9; border: 0; border-radius: 8px; cursor: pointer; }
+.tools button[type=reset] { background: var(--accent-1); margin-left: 8px; }
+.tools output { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); color: #a4ebd4; margin-top: 18px; }
+.tools output.error { color: #ffb3ae; }
+.tools :focus-visible { outline: 2px solid #b8d0ff; outline-offset: 3px; }

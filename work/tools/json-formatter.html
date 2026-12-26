@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Formatter &amp; Validator | Faizan Javaid</title>
+  <meta name="description" content="Check an API response for valid JSON, then indent or compact it while preserving large IDs.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/json-formatter.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>JSON Formatter &amp; Validator</h1>
+    <p>Check an API response for valid JSON, then indent or compact it while preserving large IDs.</p>
+    <form id="tool" data-tool="formatJson" autocomplete="off" onsubmit="return false">
+      <label>Format
+        <select name="mode"><option value="pretty print">Pretty print</option><option value="minify">Minify</option></select>
+      </label>
+      <label>JSON input
+        <textarea name="value" rows="6" maxlength="100000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Format</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Paste {&quot;id&quot;:9007199254740993,&quot;active&quot;:true} and choose Pretty print to put each field on its own line.</p>
+    <h2>Input guidelines</h2>
+    <p>Checks JSON syntax only. Duplicate keys are preserved. Pretty printing supports 100 levels. Limit 100,000 characters. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

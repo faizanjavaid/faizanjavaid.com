@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unix Timestamp to UTC Converter | Faizan Javaid</title>
+  <meta name="description" content="Convert timestamps from PHP logs or JavaScript events to a UTC date and time.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/unix-timestamp.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Unix Timestamp to UTC Converter</h1>
+    <p>Convert timestamps from PHP logs or JavaScript events to a UTC date and time.</p>
+    <form id="tool" data-tool="timestamp" autocomplete="off" onsubmit="return false">
+      <label>Unix timestamp
+        <input name="value" inputmode="text" maxlength="20" required>
+      </label>
+      <label>Input unit
+        <select name="unit"><option value="1000">Seconds</option><option value="1">Milliseconds</option></select>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Enter 1704067200 seconds or 1704067200000 milliseconds. Both represent January 1, 2024 at midnight UTC.</p>
+    <h2>Input guidelines</h2>
+    <p>Choose the unit used by your source. Enter whole numbers, including negative values for dates before 1970. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

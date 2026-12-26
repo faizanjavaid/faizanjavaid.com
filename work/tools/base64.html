@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base64 Encoder &amp; Decoder | Faizan Javaid</title>
+  <meta name="description" content="Convert UTF-8 text to standard Base64 or decode a Base64 string back to text.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/base64.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Base64 Encoder &amp; Decoder</h1>
+    <p>Convert UTF-8 text to standard Base64 or decode a Base64 string back to text.</p>
+    <form id="tool" data-tool="base64" autocomplete="off" onsubmit="return false">
+      <label>Direction
+        <select name="mode"><option value="encode">Encode</option><option value="decode">Decode</option></select>
+      </label>
+      <label>Text or Base64
+        <textarea name="value" rows="6" maxlength="100000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Encode Hello to get SGVsbG8=. Choose Decode and paste that string to recover Hello.</p>
+    <h2>Input guidelines</h2>
+    <p>For text only. Spaces and line breaks in the original text affect the encoding. Base64 is reversible and provides no secrecy. Limit 100,000 characters. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
