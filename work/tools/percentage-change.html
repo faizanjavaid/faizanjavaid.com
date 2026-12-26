@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Percentage Change Calculator | Faizan Javaid</title>
+  <meta name="description" content="Calculate the percentage increase or decrease in sales, prices or traffic from an original value.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/percentage-change.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=2" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Percentage Change Calculator</h1>
+    <p>Calculate the percentage increase or decrease in sales, prices or traffic from an original value.</p>
+    <form id="tool" data-tool="change" autocomplete="off" onsubmit="return false">
+      <label>Original value
+        <input name="original" inputmode="decimal" maxlength="20" required>
+      </label>
+      <label>New value
+        <input name="current" inputmode="decimal" maxlength="20" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Going from 80 to 100 adds 20, a 25% increase. Going back to 80 is a 20% decrease because the starting value changes.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter positive starting values and nonnegative ending values. Percentages round to two decimal places. Use up to nine digits before the decimal point and two after it. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Encoder &amp; Decoder | Faizan Javaid</title>
+  <meta name="description" content="Encode a path segment or query value and compare PHP rawurlencode and urlencode conventions.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/url-component.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=2" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>URL Encoder &amp; Decoder</h1>
+    <p>Encode a path segment or query value and compare PHP rawurlencode and urlencode conventions.</p>
+    <form id="tool" data-tool="urlComponent" autocomplete="off" onsubmit="return false">
+      <label>Action
+        <select name="direction">
+          <option value="encode">Encode</option>
+          <option value="decode">Decode</option>
+        </select>
+      </label>
+      <label>Encoding
+        <select name="format">
+          <option value="rfc">RFC 3986 · rawurlencode</option>
+          <option value="form">Form query · urlencode</option>
+        </select>
+      </label>
+      <label>Text or encoded value
+        <textarea name="payload" rows="5" maxlength="100000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A+B C becomes A%2BB%20C in RFC 3986 mode and A%2BB+C in form mode. Form decoding reads a literal plus as a space.</p>
+    <h2>Input guidelines</h2>
+    <p>Use a single UTF-8 value. Encoding an entire URL also escapes the separators. Decoding rejects broken percent escapes and invalid UTF-8. Limit 100,000 UTF-16 code units. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

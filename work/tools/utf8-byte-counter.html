@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTF-8 Byte Counter | Faizan Javaid</title>
+  <meta name="description" content="Check text size against API limits and compare PHP strlen, Unicode code points and JavaScript string length.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/utf8-byte-counter.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=2" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>UTF-8 Byte Counter</h1>
+    <p>Check text size against API limits and compare PHP strlen, Unicode code points and JavaScript string length.</p>
+    <form id="tool" data-tool="byteCount" autocomplete="off" onsubmit="return false">
+      <label>Text to measure
+        <textarea name="payload" rows="5" maxlength="100000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Count bytes</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A😀 takes 5 UTF-8 bytes, 2 Unicode code points and 3 UTF-16 code units. A PHP string containing these UTF-8 bytes has strlen 5.</p>
+    <h2>Input guidelines</h2>
+    <p>The browser counts line breaks as LF. Combining marks can add code points to a single visible character. Spaces count. Limit 100,000 UTF-16 code units. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

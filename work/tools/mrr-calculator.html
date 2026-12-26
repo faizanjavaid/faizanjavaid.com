@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MRR &amp; ARR Calculator | Faizan Javaid</title>
+  <meta name="description" content="Combine monthly and annual subscriptions to estimate recurring revenue in one currency.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/mrr-calculator.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=2" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>MRR &amp; ARR Calculator</h1>
+    <p>Combine monthly and annual subscriptions to estimate recurring revenue in one currency.</p>
+    <form id="tool" data-tool="revenue" autocomplete="off" onsubmit="return false">
+      <label>Monthly plans · total per month
+        <input name="monthly" inputmode="decimal" maxlength="20" required>
+      </label>
+      <label>Annual plans · total per year
+        <input name="annual" inputmode="decimal" maxlength="20" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Monthly plans worth 500 per month plus 1,200 in annual subscriptions give 600 MRR and 7,200 ARR.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter active recurring totals after discounts, excluding taxes, one-time charges and usage fees. Use zero for an unused plan type. Annual revenue uses the unrounded monthly value. Use up to nine digits before the decimal point and two after it. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Churn Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Measure the share of paying customers lost during a period and count how many stayed.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/customer-churn.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=2" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Customer Churn Rate Calculator</h1>
+    <p>Measure the share of paying customers lost during a period and count how many stayed.</p>
+    <form id="tool" data-tool="churn" autocomplete="off" onsubmit="return false">
+      <label>Paying customers at the start
+        <input name="start" inputmode="numeric" maxlength="20" required>
+      </label>
+      <label>Customers from that group lost during the period
+        <input name="lost" inputmode="numeric" maxlength="20" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>If 8 of the original 200 customers leave, churn is 4% and 192 remain. New signups during the period have no effect on this calculation.</p>
+    <h2>Input guidelines</h2>
+    <p>Use whole counts up to 999,999,999. Count each starting customer once and exclude those who returned before the period ended.  Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

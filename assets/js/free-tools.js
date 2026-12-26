@@ -84,7 +84,64 @@ function formatJson() {
   });
 }
 
-const actions = {margin, breakEven, timestamp, base64, formatJson};
+function count(name) {
+  const raw = fields.namedItem(name).value.trim();
+  if (!/^\d{1,9}$/.test(raw)) throw new Error('Enter whole customer counts up to 999,999,999.');
+  return Number(raw);
+}
+
+// Round positive ratios to hundredths using integer arithmetic.
+function hundredths(numerator, denominator) {
+  const rounded = Math.round(numerator / denominator);
+  return Math.floor(rounded / 100) + '.' + String(rounded % 100).padStart(2, '0');
+}
+
+function revenue() {
+  const annualTotal = cents('monthly') * 12 + cents('annual');
+  return 'Monthly recurring revenue: ' + hundredths(annualTotal, 12) +
+    '\nAnnual recurring revenue: ' + hundredths(annualTotal, 1);
+}
+
+function churn() {
+  const start = count('start');
+  const lost = count('lost');
+  if (!start) throw new Error('Start with at least one paying customer.');
+  if (lost > start) throw new Error('Lost customers cannot exceed the starting count.');
+  return 'Customer churn: ' + hundredths(lost * 10000, start) + '%' +
+    '\nCustomers retained: ' + (start - lost);
+}
+
+function change() {
+  const original = cents('original');
+  const difference = cents('current') - original;
+  if (!original) throw new Error('Percentage change is undefined from zero.');
+  const direction = difference > 0 ? 'Increase' : difference < 0 ? 'Decrease' : 'No change';
+  return direction + ': ' + hundredths(Math.abs(difference) * 10000, original) + '%' +
+    '\nDifference: ' + (difference / 100).toFixed(2);
+}
+
+function byteCount() {
+  const value = fields.namedItem('payload').value;
+  const size = new TextEncoder().encode(value).length;
+  return 'UTF-8 bytes: ' + size + '\nUnicode code points: ' + Array.from(value).length +
+    '\nUTF-16 code units: ' + value.length;
+}
+
+function urlComponent() {
+  const value = fields.namedItem('payload').value;
+  const decode = fields.namedItem('direction').value === 'decode';
+  const query = fields.namedItem('format').value === 'form';
+  try {
+    if (decode) return decodeURIComponent(query ? value.replace(/\+/g, ' ') : value);
+    if (query) return new URLSearchParams([['v', value]]).toString().slice(2);
+    return encodeURIComponent(value).replace(/[!'()*]/g, char =>
+      '%' + char.charCodeAt(0).toString(16).toUpperCase());
+  } catch {
+    throw new Error('Check percent escapes and UTF-8 encoding.');
+  }
+}
+
+const actions = {margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent};
 function clearResult() {
   output.textContent = '';
   output.classList.remove('error');
