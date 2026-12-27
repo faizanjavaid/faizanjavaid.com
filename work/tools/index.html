@@ -8,29 +8,39 @@
   <link rel="canonical" href="https://faizanjavaid.com/work/tools/index.html">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/style.css?v=3">
-  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <link rel="stylesheet" href="/assets/css/free-tools.css?v=4">
+  <script src="/assets/js/tool-directory.js" defer></script>
 </head>
 <body>
-  <main class="container tools">
+  <main class="container tools directory">
     <nav><a href="/">Faizan Javaid</a><a href="/#contact">Contact</a></nav>
-    <h1>Free Tools for Developers and Business Owners</h1>
-    <p>Calculate conversion rates, ad returns, discounts and SaaS metrics, or convert file sizes, colors and developer data in your browser.</p>
-    <ul class="tool-list">
-      <li><a href="/work/tools/profit-margin.html">Profit Margin &amp; Markup Calculator</a><p>See how much you earn per sale and compare profit as a percentage of price and cost.</p></li>
-      <li><a href="/work/tools/break-even.html">Break-Even Calculator</a><p>Find how many sales cover your fixed costs for a month, a launch or a project.</p></li>
-      <li><a href="/work/tools/json-formatter.html">JSON Formatter &amp; Validator</a><p>Check an API response for valid JSON, then indent or compact it while preserving large IDs.</p></li>
-      <li><a href="/work/tools/unix-timestamp.html">Unix Timestamp to UTC Converter</a><p>Convert timestamps from PHP logs or JavaScript events to a UTC date and time.</p></li>
-      <li><a href="/work/tools/base64.html">Base64 Encoder &amp; Decoder</a><p>Convert UTF-8 text to standard Base64 or decode a Base64 string back to text.</p></li>
-      <li><a href="/work/tools/mrr-calculator.html">MRR &amp; ARR Calculator</a><p>Combine monthly and annual subscriptions to estimate recurring revenue in one currency.</p></li>
-      <li><a href="/work/tools/customer-churn.html">Customer Churn Rate Calculator</a><p>Measure the share of paying customers lost during a period and count how many stayed.</p></li>
-      <li><a href="/work/tools/percentage-change.html">Percentage Change Calculator</a><p>Calculate the percentage increase or decrease in sales, prices or traffic from an original value.</p></li>
-      <li><a href="/work/tools/utf8-byte-counter.html">UTF-8 Byte Counter</a><p>Check text size against API limits and compare PHP strlen, Unicode code points and JavaScript string length.</p></li>
-      <li><a href="/work/tools/url-component.html">URL Encoder &amp; Decoder</a><p>Encode a path segment or query value and compare PHP rawurlencode and urlencode conventions.</p></li>
-      <li><a href="/work/tools/conversion-rate.html">Conversion Rate Calculator</a><p>Measure the percentage of sessions that produced a purchase, signup or qualified lead.</p></li>
-      <li><a href="/work/tools/roas.html">Return on Ad Spend Calculator</a><p>Compare campaign revenue with advertising costs to see how much revenue each unit of spend generated.</p></li>
-      <li><a href="/work/tools/file-size.html">File Size Converter</a><p>Compare decimal MB and GB with binary MiB and GiB when checking PHP upload limits or storage quotas.</p></li>
-      <li><a href="/work/tools/discount.html">Discount &amp; Sale Price Calculator</a><p>Calculate a reduced price and the amount saved on a product or subscription before tax.</p></li>
-      <li><a href="/work/tools/hex-to-rgb.html">HEX to RGB Converter</a><p>Turn a three- or six-digit CSS hex color into RGB channels and a normalized six-digit code.</p></li>
+    <h1>Free tools</h1>
+    <p>Calculators and converters for developers and business owners. Your data stays in your browser.</p>
+    <div id="filters" hidden>
+      <label for="search">Search tools</label>
+      <input id="search" type="search" placeholder="Search by name or task" autocomplete="off" aria-controls="tools">
+      <div class="categories" role="group" aria-label="Filter by category"></div>
+      <div class="results">
+        <span role="status"></span>
+        <button type="button" id="clear" hidden>Clear filters</button>
+      </div>
+    </div>
+    <ul class="tool-list" id="tools">
+      <li data-category="Pricing" data-keywords="gross margin"><a href="/work/tools/profit-margin.html">Profit Margin &amp; Markup Calculator</a><p>See how much you earn per sale and compare profit as a percentage of price and cost.</p></li>
+      <li data-category="Pricing" data-keywords="breakeven"><a href="/work/tools/break-even.html">Break-Even Calculator</a><p>Find how many sales cover your fixed costs for a month, a launch or a project.</p></li>
+      <li data-category="Developer" data-keywords="prettify minify"><a href="/work/tools/json-formatter.html">JSON Formatter &amp; Validator</a><p>Check an API response for valid JSON, then indent or compact it while preserving large IDs.</p></li>
+      <li data-category="Developer" data-keywords="epoch"><a href="/work/tools/unix-timestamp.html">Unix Timestamp to UTC Converter</a><p>Convert timestamps from PHP logs or JavaScript events to a UTC date and time.</p></li>
+      <li data-category="Developer" data-keywords="base 64"><a href="/work/tools/base64.html">Base64 Encoder &amp; Decoder</a><p>Convert UTF-8 text to standard Base64 or decode a Base64 string back to text.</p></li>
+      <li data-category="SaaS" data-keywords="monthly recurring revenue annual recurring revenue"><a href="/work/tools/mrr-calculator.html">MRR &amp; ARR Calculator</a><p>Combine monthly and annual subscriptions to estimate recurring revenue in one currency.</p></li>
+      <li data-category="SaaS" data-keywords="retention"><a href="/work/tools/customer-churn.html">Customer Churn Rate Calculator</a><p>Measure the share of paying customers lost during a period and count how many stayed.</p></li>
+      <li data-category="Pricing" data-keywords="growth"><a href="/work/tools/percentage-change.html">Percentage Change Calculator</a><p>Calculate the percentage increase or decrease in sales, prices or traffic from an original value.</p></li>
+      <li data-category="Developer" data-keywords="utf8"><a href="/work/tools/utf8-byte-counter.html">UTF-8 Byte Counter</a><p>Check text size against API limits and compare PHP strlen, Unicode code points and JavaScript string length.</p></li>
+      <li data-category="Developer" data-keywords="percent encoding"><a href="/work/tools/url-component.html">URL Encoder &amp; Decoder</a><p>Encode a path segment or query value and compare PHP rawurlencode and urlencode conventions.</p></li>
+      <li data-category="Marketing" data-keywords="cro"><a href="/work/tools/conversion-rate.html">Conversion Rate Calculator</a><p>Measure the percentage of sessions that produced a purchase, signup or qualified lead.</p></li>
+      <li data-category="Marketing" data-keywords="roas"><a href="/work/tools/roas.html">Return on Ad Spend Calculator</a><p>Compare campaign revenue with advertising costs to see how much revenue each unit of spend generated.</p></li>
+      <li data-category="Developer" data-keywords="bytes"><a href="/work/tools/file-size.html">File Size Converter</a><p>Compare decimal MB and GB with binary MiB and GiB when checking PHP upload limits or storage quotas.</p></li>
+      <li data-category="Pricing" data-keywords="sale"><a href="/work/tools/discount.html">Discount &amp; Sale Price Calculator</a><p>Calculate a reduced price and the amount saved on a product or subscription before tax.</p></li>
+      <li data-category="Developer" data-keywords="css"><a href="/work/tools/hex-to-rgb.html">HEX to RGB Converter</a><p>Turn a three- or six-digit CSS hex color into RGB channels and a normalized six-digit code.</p></li>
     </ul>
   </main>
 </body>
