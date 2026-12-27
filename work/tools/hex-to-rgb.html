@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEX to RGB Converter | Faizan Javaid</title>
+  <meta name="description" content="Turn a three- or six-digit CSS hex color into RGB channels and a normalized six-digit code.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/hex-to-rgb.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=3" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>HEX to RGB Converter</h1>
+    <p>Turn a three- or six-digit CSS hex color into RGB channels and a normalized six-digit code.</p>
+    <form id="tool" data-tool="hexColor" autocomplete="off" onsubmit="return false">
+      <label>Hex color
+        <input name="colorCode" inputmode="text" maxlength="24" required>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>#3af expands to #33AAFF. The hexadecimal pairs 33, AA and FF correspond to 51, 170 and 255 in decimal.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter an opaque color with or without #. Alpha channels and named colors are unsupported. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

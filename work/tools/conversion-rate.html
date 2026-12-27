@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversion Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Measure the percentage of sessions that produced a purchase, signup or qualified lead.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/conversion-rate.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=3" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Conversion Rate Calculator</h1>
+    <p>Measure the percentage of sessions that produced a purchase, signup or qualified lead.</p>
+    <form id="tool" data-tool="conversionRate" autocomplete="off" onsubmit="return false">
+      <label>Total sessions
+        <input name="visits" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Sessions with a conversion
+        <input name="converted" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>If 37 of 800 visits led to an enquiry, the conversion rate is 4.63%. The other 763 visits had no enquiry.</p>
+    <h2>Input guidelines</h2>
+    <p>Use the same dates and traffic source for both counts. Count each session once, even if it generated several orders. Enter whole numbers up to 999,999,999. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

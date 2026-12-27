@@ -84,9 +84,9 @@ function formatJson() {
   });
 }
 
-function count(name) {
+function count(name, unit = 'customer') {
   const raw = fields.namedItem(name).value.trim();
-  if (!/^\d{1,9}$/.test(raw)) throw new Error('Enter whole customer counts up to 999,999,999.');
+  if (!/^\d{1,9}$/.test(raw)) throw new Error('Enter whole ' + unit + ' counts up to 999,999,999.');
   return Number(raw);
 }
 
@@ -141,7 +141,54 @@ function urlComponent() {
   }
 }
 
-const actions = {margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent};
+function roas() {
+  const spend = cents('spend');
+  const sales = cents('sales');
+  if (!spend) throw new Error('Ad spend must be greater than zero.');
+  return 'Return on ad spend: ' + hundredths(sales * 100, spend) + '×' +
+    '\nRevenue less ad spend: ' + ((sales - spend) / 100).toFixed(2);
+}
+
+function conversionRate() {
+  const visits = count('visits', 'session');
+  const converted = count('converted', 'session');
+  if (!visits) throw new Error('Enter at least one session.');
+  if (converted > visits) throw new Error('Converted sessions cannot exceed total sessions.');
+  return 'Conversion rate: ' + hundredths(converted * 10000, visits) + '%' +
+    '\nSessions without a conversion: ' + (visits - converted);
+}
+
+function discount() {
+  const price = cents('price');
+  const rate = cents('rate');
+  if (rate > 10000) throw new Error('Discount cannot exceed 100%.');
+  const sale = Math.round(price * (10000 - rate) / 10000);
+  return 'Sale price: ' + hundredths(sale, 1) + '\nYou save: ' + hundredths(price - sale, 1);
+}
+
+function fileSize() {
+  const raw = fields.namedItem('amount').value.trim();
+  if (!/^\d{1,9}(?:\.\d{1,6})?$/.test(raw)) throw new Error('Enter a nonnegative size with up to nine whole digits and six decimal places.');
+  const units = {B: 1, kB: 1000, KiB: 1024, MB: 1000000, MiB: 1048576, GB: 1000000000, GiB: 1073741824};
+  const bytes = Number(raw) * units[fields.namedItem('scale').value];
+  if (bytes > Number.MAX_SAFE_INTEGER) throw new Error('Choose a smaller size within the safe byte range.');
+  return Object.entries(units).map(([unit, factor]) =>
+    unit + ': ' + Number((bytes / factor).toPrecision(15))
+  ).join('\n');
+}
+
+function hexColor() {
+  let hex = fields.namedItem('colorCode').value.trim().replace(/^#/, '');
+  if (!/^(?:[a-f\d]{3}|[a-f\d]{6})$/i.test(hex)) throw new Error('Enter 3 or 6 hexadecimal digits, optionally starting with #.');
+  if (hex.length === 3) hex = Array.from(hex, digit => digit + digit).join('');
+  const channels = hex.match(/../g).map(pair => parseInt(pair, 16));
+  return 'rgb(' + channels.join(', ') + ')\n#' + hex.toUpperCase();
+}
+
+const actions = {
+  margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
+  roas, conversionRate, discount, fileSize, hexColor
+};
 function clearResult() {
   output.textContent = '';
   output.classList.remove('error');

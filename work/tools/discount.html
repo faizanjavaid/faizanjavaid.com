@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discount &amp; Sale Price Calculator | Faizan Javaid</title>
+  <meta name="description" content="Calculate a reduced price and the amount saved on a product or subscription before tax.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/discount.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=3" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Discount &amp; Sale Price Calculator</h1>
+    <p>Calculate a reduced price and the amount saved on a product or subscription before tax.</p>
+    <form id="tool" data-tool="discount" autocomplete="off" onsubmit="return false">
+      <label>Original price
+        <input name="price" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Discount (%)
+        <input name="rate" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A 15% discount on 80 saves 12 and brings the price down to 68. A second 15% discount would apply to 68.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter a discount from 0 to 100. The calculator rounds the final price to the nearest cent, rounding half a cent up. Savings equal the original price minus that rounded price. Use up to nine whole digits and two decimal places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

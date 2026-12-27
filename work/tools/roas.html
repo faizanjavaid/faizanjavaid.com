@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Return on Ad Spend Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare campaign revenue with advertising costs to see how much revenue each unit of spend generated.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/roas.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=3" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Return on Ad Spend Calculator</h1>
+    <p>Compare campaign revenue with advertising costs to see how much revenue each unit of spend generated.</p>
+    <form id="tool" data-tool="roas" autocomplete="off" onsubmit="return false">
+      <label>Ad spend
+        <input name="spend" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Revenue attributed to the ads
+        <input name="sales" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Spend 250 on a campaign that generates 875 in sales and you get 3.50× ROAS. The 625 left after ad spend still has to cover product and operating costs.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency, the same attribution window and positive ad spend. Enter zero revenue for a campaign without sales. Use up to nine whole digits and two decimal places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

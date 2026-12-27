@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Size Converter | Faizan Javaid</title>
+  <meta name="description" content="Compare decimal MB and GB with binary MiB and GiB when checking PHP upload limits or storage quotas.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/file-size.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=3" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>File Size Converter</h1>
+    <p>Compare decimal MB and GB with binary MiB and GiB when checking PHP upload limits or storage quotas.</p>
+    <form id="tool" data-tool="fileSize" autocomplete="off" onsubmit="return false">
+      <label>File size
+        <input name="amount" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Source unit
+        <select name="scale">
+          <option>B</option>
+          <option>kB</option>
+          <option>KiB</option>
+          <option>MB</option>
+          <option>MiB</option>
+          <option>GB</option>
+          <option>GiB</option>
+        </select>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A 2 MiB upload is 2,097,152 bytes. A 2 MB limit allows 2,000,000 bytes, a difference of 97,152 bytes.</p>
+    <h2>Input guidelines</h2>
+    <p>Use up to nine whole digits and six decimals. Values above 9,007,199,254,740,991 bytes are rejected. Results use up to 15 significant digits. Small values may use scientific notation. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
