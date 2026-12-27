@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV to JSON Converter | Faizan Javaid</title>
+  <meta name="description" content="Turn comma-separated rows into a JSON array while keeping leading zeros, quoted commas and line breaks.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/csv-to-json.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=4" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>CSV to JSON Converter</h1>
+    <p>Turn comma-separated rows into a JSON array while keeping leading zeros, quoted commas and line breaks.</p>
+    <form id="tool" data-tool="csvToJson" autocomplete="off" onsubmit="return false">
+      <label>CSV with a header row
+        <textarea name="csv" rows="7" maxlength="100000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Paste these two lines to keep the ID 007 as text and the comma inside the name.</p>
+    <pre>id,name
+007,"Lee, Sam"</pre>
+    <h2>Input guidelines</h2>
+    <p>Use unique, nonempty headers. Put double quotes around values with commas or newlines and double any quotes inside them. Header spaces are trimmed. All values stay strings. Limit 100,000 UTF-16 code units, 100 columns and 1,000 data rows. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

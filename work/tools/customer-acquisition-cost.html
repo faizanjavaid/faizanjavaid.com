@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Acquisition Cost Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find the average sales and marketing cost of gaining one new paying customer.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/customer-acquisition-cost.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=4" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Customer Acquisition Cost Calculator</h1>
+    <p>Find the average sales and marketing cost of gaining one new paying customer.</p>
+    <form id="tool" data-tool="acquisitionCost" autocomplete="off" onsubmit="return false">
+      <label>Marketing costs
+        <input name="marketing" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Sales costs
+        <input name="sales" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>New paying customers
+        <input name="customers" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>If you spend 2,400 on marketing and 600 on sales to acquire 40 new customers, each acquisition costs 75 on average.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency and the same acquisition period for both costs and customers. Include acquisition staff and campaign expenses once. Exclude renewals and free signups. Use positive whole customer counts up to 999,999,999. Enter amounts with up to nine whole digits and two decimal places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

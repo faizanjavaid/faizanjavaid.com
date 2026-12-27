@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAT Calculator | Faizan Javaid</title>
+  <meta name="description" content="Add VAT to a net price or work backwards from a tax-inclusive total to find the tax and original price.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/vat-calculator.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=4" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>VAT Calculator</h1>
+    <p>Add VAT to a net price or work backwards from a tax-inclusive total to find the tax and original price.</p>
+    <form id="tool" data-tool="vat" autocomplete="off" onsubmit="return false">
+      <label>Price basis
+        <select name="basis">
+          <option value="net">Add VAT to a net price</option>
+          <option value="gross">Extract VAT from a gross price</option>
+        </select>
+      </label>
+      <label>Price
+        <input name="amount" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>VAT rate (%)
+        <input name="rate" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>At 20%, a net price of 100 becomes 120. To extract the tax from 120, divide by 1.20 to recover the net price of 100. VAT is 20.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one rate from 0% to 100% for the full amount. Tax rounds to the nearest cent, with ties rounded up. Invoice line rounding and local tax rules may differ. Enter amounts with up to nine whole digits and two decimal places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

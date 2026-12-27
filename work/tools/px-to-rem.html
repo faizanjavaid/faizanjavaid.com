@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PX to REM Converter | Faizan Javaid</title>
+  <meta name="description" content="Convert CSS pixels to rem and back using the root font size of your website.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/px-to-rem.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=4" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>PX to REM Converter</h1>
+    <p>Convert CSS pixels to rem and back using the root font size of your website.</p>
+    <form id="tool" data-tool="cssLength" autocomplete="off" onsubmit="return false">
+      <label>Convert from
+        <select name="unit">
+          <option value="px">Pixels (px)</option>
+          <option value="rem">Root ems (rem)</option>
+        </select>
+      </label>
+      <label>Size to convert
+        <input name="lengthValue" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Root font size in pixels
+        <input name="rootSize" inputmode="decimal" maxlength="24" value="16" required>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>At a root size of 16px, 24px equals 1.5rem. At a root size of 20px, the same 1.5rem occupies 30px.</p>
+    <h2>Input guidelines</h2>
+    <p>Use the computed font size of the html element. Enter nonnegative sizes and a positive root size with up to six whole and six fractional digits. Results use up to 12 significant digits. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

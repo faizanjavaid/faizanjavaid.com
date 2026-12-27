@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Days Between Dates Calculator | Faizan Javaid</title>
+  <meta name="description" content="Count elapsed days, inclusive calendar days and full weeks for project schedules or subscription periods.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/date-difference.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=4" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Days Between Dates Calculator</h1>
+    <p>Count elapsed days, inclusive calendar days and full weeks for project schedules or subscription periods.</p>
+    <form id="tool" data-tool="dateDifference" autocomplete="off" onsubmit="return false">
+      <label>Start date
+        <input type="date" name="first" min="0001-01-01" max="9999-12-31" required>
+      </label>
+      <label>End date
+        <input type="date" name="last" min="0001-01-01" max="9999-12-31" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>February 28 to March 1, 2024 spans two days because February 29 falls in between. Counting both endpoints gives three calendar days.</p>
+    <h2>Input guidelines</h2>
+    <p>Choose dates from year 0001 to 9999 in chronological order. Calendar days include weekends and holidays. The calculation uses UTC midnight to avoid daylight saving shifts. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

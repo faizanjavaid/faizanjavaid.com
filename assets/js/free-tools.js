@@ -185,9 +185,87 @@ function hexColor() {
   return 'rgb(' + channels.join(', ') + ')\n#' + hex.toUpperCase();
 }
 
+function acquisitionCost() {
+  const spend = cents('marketing') + cents('sales');
+  const customers = count('customers');
+  if (!customers) throw new Error('Cost per acquisition is undefined with zero new customers.');
+  return 'Customer acquisition cost: ' + hundredths(spend, customers) +
+    '\nTotal acquisition spend: ' + hundredths(spend, 1);
+}
+
+function vat() {
+  const amount = cents('amount');
+  const rate = cents('rate');
+  if (rate > 10000) throw new Error('Enter a rate between 0 and 100%.');
+  const included = fields.namedItem('basis').value === 'gross';
+  const tax = Math.round(amount * rate / (included ? 10000 + rate : 10000));
+  const net = included ? amount - tax : amount;
+  return 'Net: ' + hundredths(net, 1) + '\nVAT: ' + hundredths(tax, 1) +
+    '\nGross: ' + hundredths(net + tax, 1);
+}
+
+function dateDifference() {
+  const start = fields.namedItem('first').valueAsNumber;
+  const end = fields.namedItem('last').valueAsNumber;
+  if (end < start) throw new Error('End date must be on or after the start date.');
+  const days = (end - start) / 86400000;
+  return 'Elapsed days: ' + days + '\nDays including both dates: ' + (days + 1) +
+    '\nFull weeks: ' + Math.floor(days / 7) + '\nRemaining days: ' + days % 7;
+}
+
+function cssLength() {
+  function size(name) {
+    const raw = fields.namedItem(name).value.trim();
+    if (!/^\d{1,6}(?:\.\d{1,6})?$/.test(raw)) throw new Error('Use up to six whole digits and six decimal places.');
+    return Number(raw);
+  }
+  const root = size('rootSize');
+  if (!root) throw new Error('Root font size must be above zero.');
+  const amount = size('lengthValue');
+  const pixels = fields.namedItem('unit').value === 'px' ? amount : amount * root;
+  return 'Pixels: ' + Number(pixels.toPrecision(12)) + 'px\nRoot ems: ' +
+    Number((pixels / root).toPrecision(12)) + 'rem';
+}
+
+function csvToJson() {
+  const csv = fields.namedItem('csv').value.replace(/^\uFEFF/, '');
+  if (!csv.trim() || csv.length > 100000) throw new Error('Enter 1 to 100,000 characters of CSV.');
+  const records = [];
+  let headers;
+  let cursor = 0;
+  // Consume an entire quoted or plain field and its delimiter on each step.
+  const field = /(?:"((?:[^"]|"")*)"|([^",\n]*))(,|\n|$)/y;
+  while (cursor < csv.length) {
+    const row = [];
+    let delimiter;
+    do {
+      field.lastIndex = cursor;
+      const match = field.exec(csv);
+      if (!match) throw new Error('Check quotation marks in record ' + (records.length + 2) + '.');
+      row.push(match[1] === undefined ? match[2] : match[1].replace(/""/g, '"'));
+      if (row.length > 100) throw new Error('Use up to 100 columns.');
+      delimiter = match[3];
+      cursor = field.lastIndex;
+    } while (delimiter === ',');
+    if (!headers) {
+      headers = row.map(name => name.trim());
+      if (headers.includes('') || new Set(headers).size !== headers.length) {
+        throw new Error('Give each column a unique, nonempty header.');
+      }
+    } else {
+      if (row.length !== headers.length) throw new Error('Check the column count in record ' + (records.length + 2) + '.');
+      if (records.length >= 1000) throw new Error('Use up to 1,000 data rows.');
+      records.push(Object.fromEntries(headers.map((name, index) => [name, row[index]])));
+    }
+  }
+  if (!records.length) throw new Error('Add a data row below the header.');
+  return JSON.stringify(records, null, 2);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
-  roas, conversionRate, discount, fileSize, hexColor
+  roas, conversionRate, discount, fileSize, hexColor,
+  acquisitionCost, vat, dateDifference, cssLength, csvToJson
 };
 function clearResult() {
   output.textContent = '';
