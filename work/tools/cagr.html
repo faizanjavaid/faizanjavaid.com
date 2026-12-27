@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compound Annual Growth Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare revenue over several years by finding the constant annual rate that links the starting and ending values.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/cagr.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=5" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Compound Annual Growth Rate Calculator</h1>
+    <p>Compare revenue over several years by finding the constant annual rate that links the starting and ending values.</p>
+    <form id="tool" data-tool="annualGrowth" autocomplete="off" onsubmit="return false">
+      <label>Starting value
+        <input name="initial" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Ending value
+        <input name="ending" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Elapsed years
+        <input name="years" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>From the end of 2023 to the end of 2025 there are two growth periods. Revenue growing from 100 to 121 over that time has a CAGR of 10%.</p>
+    <h2>Input guidelines</h2>
+    <p>Use a positive starting value and a nonnegative ending value in the same units. Enter up to nine whole digits and two decimals. Use 1 to 100 complete years. Results round to four decimal places and smooth out year-to-year fluctuations. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

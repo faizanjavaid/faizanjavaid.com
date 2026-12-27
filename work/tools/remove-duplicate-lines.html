@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remove Duplicate Lines | Faizan Javaid</title>
+  <meta name="description" content="Clean a pasted list of SKUs, tags or import values and keep the first occurrence of each entry.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/remove-duplicate-lines.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=5" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Remove Duplicate Lines</h1>
+    <p>Clean a pasted list of SKUs, tags or import values and keep the first occurrence of each entry.</p>
+    <form id="tool" data-tool="uniqueLines" autocomplete="off" onsubmit="return false">
+      <label>Letter case
+        <select name="comparison">
+          <option value="exact">Match case</option>
+          <option value="lower">Ignore case</option>
+        </select>
+      </label>
+      <label>One entry per line
+        <textarea name="lines" rows="7" maxlength="100000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Remove duplicates</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With Ignore case selected, the three lines Blue, blue and Green produce two entries in order, Blue and Green.</p>
+    <h2>Input guidelines</h2>
+    <p>Up to 100,000 UTF-16 code units. Blank lines and surrounding whitespace are removed. Ignore case uses JavaScript lowercase comparison. For CSV with quoted line breaks, use the CSV to JSON converter first. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

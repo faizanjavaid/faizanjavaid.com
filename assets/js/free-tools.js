@@ -262,10 +262,71 @@ function csvToJson() {
   return JSON.stringify(records, null, 2);
 }
 
+function averageRevenue() {
+  const accounts = count('accounts', 'account');
+  if (!accounts) throw new Error('Enter at least one paying account.');
+  return 'Monthly revenue per paying account: ' + hundredths(cents('mrr'), accounts);
+}
+
+function annualGrowth() {
+  const initial = cents('initial');
+  const finalValue = cents('ending');
+  const years = count('years', 'year');
+  if (!initial) throw new Error('Enter a starting value above zero.');
+  if (years < 1 || years > 100) throw new Error('Enter 1 to 100 complete years.');
+  const rate = Math.pow(finalValue / initial, 1 / years) - 1;
+  return 'Compound annual growth rate: ' + Number((rate * 100).toFixed(4)) + '%';
+}
+
+function decimalHours() {
+  const time = fields.namedItem('duration').value.trim();
+  const match = /^(\d{1,6}):([0-5]\d)$/.exec(time);
+  if (!match) throw new Error('Enter hours and two minute digits, such as 2:05.');
+  const minutes = Number(match[1]) * 60 + Number(match[2]);
+  return 'Decimal hours: ' + Number((minutes / 60).toFixed(6)) + '\nTotal minutes: ' + minutes;
+}
+
+function aspectRatio() {
+  const width = count('sourceWidth', 'pixel');
+  const height = count('sourceHeight', 'pixel');
+  const target = count('targetWidth', 'pixel');
+  if (!width || !height || !target) throw new Error('Each dimension must be at least one pixel.');
+  let a = width;
+  let b = height;
+  while (b) [a, b] = [b, a % b];
+  // Nine-digit dimensions can multiply beyond the safe integer range.
+  const newHeight = Number((BigInt(target) * BigInt(height) + BigInt(Math.floor(width / 2))) / BigInt(width));
+  if (!newHeight || newHeight > 999999999) throw new Error('Choose a width that produces a height between 1 and 999,999,999 pixels.');
+  return 'Aspect ratio: ' + (width / a) + ':' + (height / a) +
+    '\nResized dimensions: ' + target + ' × ' + newHeight + ' px';
+}
+
+function uniqueLines() {
+  const lines = fields.namedItem('lines').value.split('\n');
+  const ignoreCase = fields.namedItem('comparison').value === 'lower';
+  const seen = new Set();
+  const kept = [];
+  let duplicates = 0;
+  for (const line of lines) {
+    const value = line.trim();
+    if (!value) continue;
+    const key = ignoreCase ? value.toLowerCase() : value;
+    if (seen.has(key)) {
+      duplicates++;
+    } else {
+      seen.add(key);
+      kept.push(value);
+    }
+  }
+  if (!kept.length) throw new Error('Enter at least one nonblank line.');
+  return 'Unique lines: ' + kept.length + '\nDuplicates removed: ' + duplicates + '\n\n' + kept.join('\n');
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
-  acquisitionCost, vat, dateDifference, cssLength, csvToJson
+  acquisitionCost, vat, dateDifference, cssLength, csvToJson,
+  averageRevenue, annualGrowth, decimalHours, aspectRatio, uniqueLines
 };
 function clearResult() {
   output.textContent = '';

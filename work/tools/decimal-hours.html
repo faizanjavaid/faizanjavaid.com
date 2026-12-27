@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hours and Minutes to Decimal Hours | Faizan Javaid</title>
+  <meta name="description" content="Convert a timesheet duration into decimal hours and total minutes for an invoice or project estimate.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/decimal-hours.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=5" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Hours and Minutes to Decimal Hours</h1>
+    <p>Convert a timesheet duration into decimal hours and total minutes for an invoice or project estimate.</p>
+    <form id="tool" data-tool="decimalHours" autocomplete="off" onsubmit="return false">
+      <label>Duration (hours:minutes)
+        <input name="duration" inputmode="text" maxlength="24" required>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For 2:45, divide 45 minutes by 60 and add 2 hours. The result is 2.75 hours, or 165 minutes.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter a duration from 0:00 to 999999:59. Use a colon and two minute digits. Decimal hours round to six places. The calculation includes every minute you enter. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

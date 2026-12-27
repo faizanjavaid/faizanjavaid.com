@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aspect Ratio Calculator | Faizan Javaid</title>
+  <meta name="description" content="Reduce a width and height to their simplest ratio and find the matching height for a new width.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/aspect-ratio.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=5" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Aspect Ratio Calculator</h1>
+    <p>Reduce a width and height to their simplest ratio and find the matching height for a new width.</p>
+    <form id="tool" data-tool="aspectRatio" autocomplete="off" onsubmit="return false">
+      <label>Original width (px)
+        <input name="sourceWidth" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Original height (px)
+        <input name="sourceHeight" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>New width (px)
+        <input name="targetWidth" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A 1920 × 1080 video has a 16:9 ratio. At a width of 800 pixels, the matching height is 450 pixels.</p>
+    <h2>Input guidelines</h2>
+    <p>Use positive whole pixel values up to 999,999,999. The calculated height rounds to the nearest pixel with halves rounded up. Only dimensions are calculated. Your image stays on your device. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

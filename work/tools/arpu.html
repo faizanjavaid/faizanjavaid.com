@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Average Revenue per Paying Account Calculator | Faizan Javaid</title>
+  <meta name="description" content="Divide monthly recurring revenue by paying accounts to see what an average subscription brings in each month.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/arpu.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=5" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Average Revenue per Paying Account Calculator</h1>
+    <p>Divide monthly recurring revenue by paying accounts to see what an average subscription brings in each month.</p>
+    <form id="tool" data-tool="averageRevenue" autocomplete="off" onsubmit="return false">
+      <label>Monthly recurring revenue
+        <input name="mrr" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Paying accounts
+        <input name="accounts" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A monthly revenue of 7,500 from 120 paying accounts gives 62.50 per account. A team with multiple seats counts once if the team pays a single bill.</p>
+    <h2>Input guidelines</h2>
+    <p>Use monthly recurring revenue in one currency, excluding setup fees. Match the revenue and account count to the same snapshot. Include 1 to 999,999,999 paying accounts. Free accounts are excluded. Use up to nine whole digits and two decimal places for revenue. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
