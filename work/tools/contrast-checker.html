@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WCAG Color Contrast Checker | Faizan Javaid</title>
+  <meta name="description" content="Compare foreground and background HEX colors against WCAG 2.2 AA and AAA contrast thresholds for normal and large text.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/contrast-checker.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>WCAG Color Contrast Checker</h1>
+    <p>Compare foreground and background HEX colors against WCAG 2.2 AA and AAA contrast thresholds for normal and large text.</p>
+    <form id="tool" data-tool="colorContrast" autocomplete="off" onsubmit="return false">
+      <label>Text color (HEX)
+        <input name="foreground" inputmode="text" maxlength="24" required>
+      </label>
+      <label>Background color (HEX)
+        <input name="background" inputmode="text" maxlength="24" required>
+      </label>
+      <button type="submit">Check contrast</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>#777777 on #FFFFFF gives a ratio of about 4.478:1. It falls just short of the 4.5:1 threshold for normal AA text and passes the 3:1 threshold for large AA text.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter opaque sRGB colors with three or six hex digits. Use the actual rendered background. Large text starts at 18pt regular or 14pt bold. The displayed ratio rounds to three decimals. Pass checks use the full ratio. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

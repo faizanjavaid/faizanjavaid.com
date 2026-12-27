@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash Runway &amp; Net Burn Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate how many full months your current cash covers after subtracting monthly receipts from operating expenses.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/cash-runway.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Cash Runway &amp; Net Burn Calculator</h1>
+    <p>Estimate how many full months your current cash covers after subtracting monthly receipts from operating expenses.</p>
+    <form id="tool" data-tool="runway" autocomplete="off" onsubmit="return false">
+      <label>Available cash
+        <input name="balance" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Monthly cash expenses
+        <input name="expenses" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Monthly cash receipts
+        <input name="inflow" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A balance of 45,000 with 12,000 going out and 7,000 coming in each month covers nine months of net spending.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency, up to nine whole digits and two decimals. Enter zero for a month without receipts. This assumes steady cash flows and ignores the timing of individual payments. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

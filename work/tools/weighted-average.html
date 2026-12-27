@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weighted Average Calculator | Faizan Javaid</title>
+  <meta name="description" content="Combine different purchase prices and quantities to estimate the average unit cost across multiple batches.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/weighted-average.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Weighted Average Calculator</h1>
+    <p>Combine different purchase prices and quantities to estimate the average unit cost across multiple batches.</p>
+    <form id="tool" data-tool="weightedAverage" autocomplete="off" onsubmit="return false">
+      <label>Value and weight per line, separated by a comma
+        <textarea name="pairs" rows="7" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Enter 10,3 on one line and 20,1 on the next. Three units at 10 and one at 20 cost 50 in total. Dividing by four gives 12.5 per unit.</p>
+    <h2>Input guidelines</h2>
+    <p>Use up to 1,000 nonblank lines and 50,000 characters. Enter a value and a nonnegative weight with up to nine whole digits and four decimals each. At least one weight must be positive. Results are estimates rounded to four decimal places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

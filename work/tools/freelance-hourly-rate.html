@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Hourly Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find the hourly rate needed to cover annual business expenses and your target income after allowing for time between projects.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/freelance-hourly-rate.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Freelance Hourly Rate Calculator</h1>
+    <p>Find the hourly rate needed to cover annual business expenses and your target income after allowing for time between projects.</p>
+    <form id="tool" data-tool="billableRate" autocomplete="off" onsubmit="return false">
+      <label>Target annual income before personal tax
+        <input name="income" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Annual business expenses
+        <input name="overhead" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Working weeks per year
+        <input name="weeks" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Billable hours per working week
+        <input name="hours" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>An income target of 48,000 plus 12,000 in expenses requires 60,000 in yearly sales. At 25 billable hours for 48 weeks, the minimum is 50 per hour.</p>
+    <h2>Input guidelines</h2>
+    <p>Use a single currency with up to nine whole digits and two decimals. Allow 1 to 52 working weeks and 1 to 168 billed hours per week. Exclude unpaid admin time. The rate rounds up to the next cent when necessary. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

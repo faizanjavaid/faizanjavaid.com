@@ -322,11 +322,79 @@ function uniqueLines() {
   return 'Unique lines: ' + kept.length + '\nDuplicates removed: ' + duplicates + '\n\n' + kept.join('\n');
 }
 
+function runway() {
+  const balance = cents('balance');
+  const burn = cents('expenses') - cents('inflow');
+  if (burn <= 0) return 'No cash depletion at these rates.\nMonthly surplus: ' + hundredths(-burn, 1);
+  return 'Monthly net burn: ' + hundredths(burn, 1) +
+    '\nEstimated runway (months): ' + hundredths(balance * 100, burn) +
+    '\nFull months covered: ' + Math.floor(balance / burn);
+}
+
+function billableRate() {
+  const target = cents('income') + cents('overhead');
+  const weeks = count('weeks', 'week');
+  const hours = count('hours', 'hour');
+  if (weeks < 1 || weeks > 52 || hours < 1 || hours > 168) {
+    throw new Error('Use 1 to 52 working weeks and 1 to 168 billable hours per week.');
+  }
+  const total = weeks * hours;
+  return 'Minimum hourly rate: ' + hundredths(Math.ceil(target / total), 1) +
+    '\nAnnual billable hours: ' + total + '\nAnnual revenue needed: ' + hundredths(target, 1);
+}
+
+function weightedAverage() {
+  const rows = fields.namedItem('pairs').value.split('\n').filter(line => line.trim());
+  if (!rows.length || rows.length > 1000) throw new Error('Enter 1 to 1,000 nonempty rows.');
+  let sum = 0;
+  let total = 0;
+  for (const [index, row] of rows.entries()) {
+    const pair = /^\s*(-?\d{1,9}(?:\.\d{1,4})?)\s*,\s*(\d{1,9}(?:\.\d{1,4})?)\s*$/.exec(row);
+    if (!pair) throw new Error('Check entry ' + (index + 1) + '. Use value,weight with a nonnegative weight.');
+    const weight = Number(pair[2]);
+    sum += Number(pair[1]) * weight;
+    total += weight;
+  }
+  if (!total) throw new Error('At least one weight must be positive.');
+  return 'Weighted average: ' + Number((sum / total).toFixed(4)) +
+    '\nTotal weight: ' + Number(total.toFixed(4));
+}
+
+function colorContrast() {
+  function luminance(name) {
+    let hex = fields.namedItem(name).value.trim().replace(/^#/, '');
+    if (!/^(?:[a-f\d]{3}|[a-f\d]{6})$/i.test(hex)) throw new Error('Enter two opaque 3- or 6-digit HEX colors.');
+    if (hex.length === 3) hex = Array.from(hex, digit => digit + digit).join('');
+    const linear = hex.match(/../g).map(pair => {
+      const channel = parseInt(pair, 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  }
+  const fg = luminance('foreground');
+  const bg = luminance('background');
+  const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+  const verdict = threshold => ratio >= threshold ? 'Pass' : 'Fail';
+  return 'Contrast: ' + ratio.toFixed(3) + ':1\nAA normal text: ' + verdict(4.5) +
+    '\nAA large text: ' + verdict(3) + '\nAAA normal text: ' + verdict(7) +
+    '\nAAA large text: ' + verdict(4.5);
+}
+
+function slugify() {
+  const title = fields.namedItem('heading').value.trim();
+  const separator = fields.namedItem('separator').value;
+  const slug = title.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, separator).replace(/^[-_]|[-_]$/g, '');
+  if (!slug) throw new Error('Include at least one Latin letter or digit that converts to ASCII.');
+  return slug;
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
   acquisitionCost, vat, dateDifference, cssLength, csvToJson,
-  averageRevenue, annualGrowth, decimalHours, aspectRatio, uniqueLines
+  averageRevenue, annualGrowth, decimalHours, aspectRatio, uniqueLines,
+  runway, billableRate, weightedAverage, colorContrast, slugify
 };
 function clearResult() {
   output.textContent = '';

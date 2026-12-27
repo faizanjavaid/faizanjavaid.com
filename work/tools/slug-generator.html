@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Slug Generator | Faizan Javaid</title>
+  <meta name="description" content="Turn a page title into a lowercase ASCII slug for a product URL, blog post or Laravel route.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/slug-generator.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>URL Slug Generator</h1>
+    <p>Turn a page title into a lowercase ASCII slug for a product URL, blog post or Laravel route.</p>
+    <form id="tool" data-tool="slugify" autocomplete="off" onsubmit="return false">
+      <label>Page title
+        <input name="heading" inputmode="text" maxlength="500" required>
+      </label>
+      <label>Word separator
+        <select name="separator">
+          <option value="-">Hyphen</option>
+          <option value="_">Underscore</option>
+        </select>
+      </label>
+      <button type="submit">Generate slug</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With hyphens selected, “Café Menu 2026!” becomes cafe-menu-2026. Repeated spaces and punctuation collapse into a single separator.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter up to 500 UTF-16 code units. The converter strips combining marks and apostrophes and treats characters outside ASCII letters and digits as separators. Check uniqueness in your application before publishing. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
