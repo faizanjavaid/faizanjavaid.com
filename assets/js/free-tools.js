@@ -461,13 +461,79 @@ function escapeHtml() {
   return fields.namedItem('snippet').value.replace(/[&<>"']/g, character => escapes[character]);
 }
 
+function queryPairs() {
+  const raw = fields.namedItem('queryText').value.trim();
+  let query = raw.split('#')[0];
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      query = new URL(raw).search.slice(1);
+    } catch {
+      throw new Error('Check the address or paste only the query string.');
+    }
+  } else {
+    query = query.replace(/^\?/, '');
+  }
+  if (!query || !query.includes('=')) throw new Error('Include a query such as page=2.');
+  const pairs = [];
+  function decode(part) {
+    try {
+      return decodeURIComponent(part.replace(/\+/g, ' '));
+    } catch {
+      throw new Error('Check percent escapes and UTF-8 characters.');
+    }
+  }
+  for (const entry of query.split('&')) {
+    if (!entry) continue;
+    const split = entry.indexOf('=');
+    const key = split < 0 ? entry : entry.slice(0, split);
+    const value = split < 0 ? '' : entry.slice(split + 1);
+    pairs.push([decode(key), decode(value)]);
+    if (pairs.length > 1000) throw new Error('Use at most 1,000 parameters.');
+  }
+  return JSON.stringify(pairs);
+}
+
+function lifetimeValue() {
+  const revenue = cents('monthly');
+  const direct = cents('serviceCost');
+  const lost = cents('churnRate');
+  if (lost < 1 || lost > 10000) throw new Error('Enter monthly churn from 0.01 to 100 percent.');
+  if (direct > revenue) throw new Error('Direct cost must be at most monthly revenue.');
+  return 'Expected lifetime in months: ' + hundredths(1000000, lost) +
+    '\nEstimated lifetime gross profit: ' + hundredths((revenue - direct) * 10000, lost);
+}
+
+function orderValue() {
+  const total = cents('orderTotal');
+  const orders = count('orders', 'order');
+  if (!orders) throw new Error('Enter at least one order.');
+  return 'Average order value: ' + hundredths(total, orders);
+}
+
+function linesToJson() {
+  const raw = fields.namedItem('plainLines').value;
+  const values = raw.split('\n').filter(line => line.trim());
+  if (!values.length) throw new Error('Enter at least one nonblank line.');
+  if (values.length > 5000) throw new Error('Use up to 5,000 nonblank lines.');
+  return JSON.stringify(values, null, 2);
+}
+
+function clickCost() {
+  const spend = cents('adCost');
+  const clicks = count('clicks', 'click');
+  if (!clicks) throw new Error('Enter at least one click.');
+  return 'Average cost per click: ' + hundredths(spend, clicks) +
+    '\nCost per 1,000 clicks: ' + hundredths(spend * 1000, clicks);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
   acquisitionCost, vat, dateDifference, cssLength, csvToJson,
   averageRevenue, annualGrowth, decimalHours, aspectRatio, uniqueLines,
   runway, billableRate, weightedAverage, colorContrast, slugify,
-  campaignUrl, payback, workingDays, unitPrice, escapeHtml
+  campaignUrl, payback, workingDays, unitPrice, escapeHtml,
+  queryPairs, lifetimeValue, orderValue, linesToJson, clickCost
 };
 function clearResult() {
   output.textContent = '';

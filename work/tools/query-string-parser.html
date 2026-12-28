@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Query String Parser | Faizan Javaid</title>
+  <meta name="description" content="Inspect decoded URL parameters as ordered JSON pairs to spot duplicate keys, empty values and form-encoded spaces.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/query-string-parser.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Query String Parser</h1>
+    <p>Inspect decoded URL parameters as ordered JSON pairs to spot duplicate keys, empty values and form-encoded spaces.</p>
+    <form id="tool" data-tool="queryPairs" autocomplete="off" onsubmit="return false">
+      <label>Public URL or query string
+        <textarea name="queryText" rows="6" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Parse query</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>?tag=red&amp;tag=blue&amp;name=A+B returns two tag entries in order and a name of A B. Use %2B for a literal plus sign.</p>
+    <h2>Input guidelines</h2>
+    <p>Use an HTTP or HTTPS URL or a query with at least one equals sign. Use public examples without private tokens. The parser splits at ampersands, ignores fragments and leaves bracket notation literal. Limit 1,000 pairs and 50,000 UTF-16 code units. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

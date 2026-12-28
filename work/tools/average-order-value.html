@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Average Order Value Calculator | Faizan Javaid</title>
+  <meta name="description" content="Divide store revenue by the number of orders to measure the average amount spent per purchase.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/average-order-value.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Average Order Value Calculator</h1>
+    <p>Divide store revenue by the number of orders to measure the average amount spent per purchase.</p>
+    <form id="tool" data-tool="orderValue" autocomplete="off" onsubmit="return false">
+      <label>Revenue from included orders
+        <input name="orderTotal" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Number of orders
+        <input name="orders" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A store earns 4,500 from 120 orders. Its average order value is 37.50. If one shopper placed three orders, count all three.</p>
+    <h2>Input guidelines</h2>
+    <p>Match revenue and orders to the same reporting period. Apply a consistent policy for returns, shipping, discounts and taxes. Use 1 to 999,999,999 whole orders. Use amounts with up to nine whole digits and two decimals. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

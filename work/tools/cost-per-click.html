@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost Per Click Calculator | Faizan Javaid</title>
+  <meta name="description" content="Calculate average CPC across a campaign and estimate the cost of 1,000 clicks at the same rate.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/cost-per-click.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Cost Per Click Calculator</h1>
+    <p>Calculate average CPC across a campaign and estimate the cost of 1,000 clicks at the same rate.</p>
+    <form id="tool" data-tool="clickCost" autocomplete="off" onsubmit="return false">
+      <label>Total ad spend
+        <input name="adCost" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Total clicks
+        <input name="clicks" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Spending 125 on 500 clicks gives an average CPC of 0.25. At that rate, another 1,000 clicks would cost 250.</p>
+    <h2>Input guidelines</h2>
+    <p>Use matching spend and click counts from one reporting window. Combine campaigns by summing spend and clicks first. Use 1 to 999,999,999 whole clicks. Estimates use the full ratio before rounding to two decimals. Use amounts with up to nine whole digits and two decimals. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

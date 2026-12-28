@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS Customer Lifetime Value Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate subscription lifetime and gross profit per paying customer from monthly revenue, service costs and churn.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/ltv-calculator.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>SaaS Customer Lifetime Value Calculator</h1>
+    <p>Estimate subscription lifetime and gross profit per paying customer from monthly revenue, service costs and churn.</p>
+    <form id="tool" data-tool="lifetimeValue" autocomplete="off" onsubmit="return false">
+      <label>Monthly revenue per paying customer
+        <input name="monthly" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Monthly direct service cost per customer
+        <input name="serviceCost" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Monthly customer churn (%)
+        <input name="churnRate" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A subscription earns 100 each month and costs 20 to serve. At 4% monthly churn, the estimated lifetime is 25 months. Multiplying 80 by 25 gives 2,000 in gross profit.</p>
+    <h2>Input guidelines</h2>
+    <p>Use monthly churn from 0.01% to 100% and one currency. This model assumes constant churn and monthly gross profit. It excludes expansion, acquisition costs and discounting. Direct cost must be at most revenue. Use amounts with up to nine whole digits and two decimals. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
