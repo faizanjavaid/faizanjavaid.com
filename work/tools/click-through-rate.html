@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click-Through Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Measure the percentage of ad impressions that earned a click and compare campaign totals across one reporting period.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/click-through-rate.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1955" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Click-Through Rate Calculator</h1>
+    <p>Measure the percentage of ad impressions that earned a click and compare campaign totals across one reporting period.</p>
+    <form id="tool" data-tool="clickRate" autocomplete="off" onsubmit="return false">
+      <label>Ad impressions
+        <input name="impressions" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Ad clicks
+        <input name="clicks" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>An ad shown 8,000 times with 120 clicks earns a 1.50% click-through rate. For several ads, add their clicks and impressions before dividing.</p>
+    <h2>Input guidelines</h2>
+    <p>Count up to 999,999,999 impressions and clicks. Use at least one impression. This model allows one counted click per impression. The result rounds to two decimal places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

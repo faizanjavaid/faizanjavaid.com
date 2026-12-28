@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Reorder Point Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find the inventory level at which to place a new order using daily sales, supplier lead time and safety stock.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/reorder-point.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1955" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Inventory Reorder Point Calculator</h1>
+    <p>Find the inventory level at which to place a new order using daily sales, supplier lead time and safety stock.</p>
+    <form id="tool" data-tool="reorderPoint" autocomplete="off" onsubmit="return false">
+      <label>Average units sold per day
+        <input name="daily" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Supplier lead time in days
+        <input name="leadDays" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Safety stock in units
+        <input name="buffer" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>At 12 units per day and five days for delivery, you expect to sell 60 units before the shipment arrives. A reserve of 15 brings the reorder point to 75 units.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one product and consistent day units. Enter whole counts from 0 to 999,999,999. The combined result must fit within 9,007,199,254,740,991 units. Supply your own safety stock. Compare the threshold to stock on hand plus incoming orders minus backorders. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

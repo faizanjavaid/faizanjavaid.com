@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Clamp Generator for Fluid Typography | Faizan Javaid</title>
+  <meta name="description" content="Generate a CSS font-size rule that scales between two viewport widths with rem limits and a viewport-based preferred size.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/fluid-typography.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1955" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>CSS Clamp Generator for Fluid Typography</h1>
+    <p>Generate a CSS font-size rule that scales between two viewport widths with rem limits and a viewport-based preferred size.</p>
+    <form id="tool" data-tool="fluidType" autocomplete="off" onsubmit="return false">
+      <label>Narrow viewport width (px)
+        <input name="minWidth" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Wide viewport width (px)
+        <input name="maxWidth" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Font size at narrow width (px)
+        <input name="minFont" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Font size at wide width (px)
+        <input name="maxFont" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Root font size (px)
+        <input name="fontRoot" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Generate CSS</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For 16px at 320px and 24px at 1120px with a 16px root, the rule is clamp(1rem, 0.8rem + 1vw, 1.5rem). At 720px the text is 20px.</p>
+    <h2>Input guidelines</h2>
+    <p>Use whole pixels from 1 to 10,000. Both widths and sizes must increase. Use the computed root size for your design. Coefficients round to nine decimal places. Test the rule with text zoom and your target layouts. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

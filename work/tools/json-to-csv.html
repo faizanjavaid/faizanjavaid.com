@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON to CSV Converter | Faizan Javaid</title>
+  <meta name="description" content="Turn a flat JSON array of objects into CSV with a header row, quoted commas and columns in first-seen order.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/json-to-csv.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1955" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>JSON to CSV Converter</h1>
+    <p>Turn a flat JSON array of objects into CSV with a header row, quoted commas and columns in first-seen order.</p>
+    <form id="tool" data-tool="jsonToCsv" autocomplete="off" onsubmit="return false">
+      <label>JSON array of objects
+        <textarea name="records" rows="7" maxlength="100000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Paste [{"id":"007","name":"Lee, Sam"},{"id":"008","name":"Ana"}]. The header is id,name and the first row is 007,"Lee, Sam". Import IDs as text to keep leading zeros in a spreadsheet.</p>
+    <h2>Input guidelines</h2>
+    <p>Use 1 to 1,000 flat objects, up to 100 distinct nonblank columns and 100,000 UTF-16 code units. Nulls and missing fields become empty cells. Duplicate keys within an object keep the last value. Quote precise decimals and large IDs. Formula-like strings beginning with =, +, - or @ are rejected. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

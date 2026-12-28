@@ -526,6 +526,93 @@ function clickCost() {
     '\nCost per 1,000 clicks: ' + hundredths(spend * 1000, clicks);
 }
 
+function retention() {
+  const start = cents('startingMrr');
+  const lost = cents('lostMrr') + cents('downgrades');
+  const expansion = cents('upgrades');
+  if (!start) throw new Error('Starting revenue must be positive.');
+  if (lost > start) throw new Error('Lost revenue and downgrades exceed starting revenue.');
+  const retained = start - lost;
+  return 'Net revenue retention: ' + hundredths((retained + expansion) * 10000, start) +
+    '%\nGross revenue retention: ' + hundredths(retained * 10000, start) +
+    '%\nEnding cohort revenue: ' + hundredths(retained + expansion, 1);
+}
+
+function reorderPoint() {
+  const daily = count('daily', 'daily sales');
+  const days = count('leadDays', 'day');
+  const safety = count('buffer', 'buffer');
+  const demand = daily * days;
+  if (!Number.isSafeInteger(demand + safety)) throw new Error('Use smaller quantities to keep the total within the safe integer range.');
+  return 'Reorder point: ' + (demand + safety) + ' units\nExpected sales during lead time: ' + demand;
+}
+
+function clickRate() {
+  const impressions = count('impressions', 'impression');
+  const clicks = count('clicks', 'click');
+  if (!impressions) throw new Error('Enter at least one impression.');
+  if (clicks > impressions) throw new Error('Clicks cannot exceed impressions in this model.');
+  return 'Click-through rate: ' + hundredths(clicks * 10000, impressions) + '%';
+}
+
+function fluidType() {
+  const minWidth = count('minWidth', 'pixel');
+  const maxWidth = count('maxWidth', 'pixel');
+  const minSize = count('minFont', 'pixel');
+  const maxSize = count('maxFont', 'pixel');
+  const root = count('fontRoot', 'pixel');
+  if ([minWidth, maxWidth, minSize, maxSize, root].some(n => !n || n > 10000)) {
+    throw new Error('Enter whole pixel sizes from 1 to 10,000.');
+  }
+  if (minWidth >= maxWidth || minSize >= maxSize) throw new Error('Both maximums must exceed the corresponding minimums.');
+  const slope = (maxSize - minSize) / (maxWidth - minWidth);
+  const intercept = (minSize * maxWidth - maxSize * minWidth) / (maxWidth - minWidth);
+  const rounded = value => Number(value.toFixed(9));
+  return 'font-size: clamp(' + rounded(minSize / root) + 'rem, ' + rounded(intercept / root) +
+    'rem + ' + rounded(100 * slope) + 'vw, ' + rounded(maxSize / root) + 'rem);';
+}
+
+function jsonToCsv() {
+  const source = fields.namedItem('records').value;
+  let records;
+  try {
+    records = JSON.parse(source);
+  } catch {
+    throw new Error('Enter valid JSON with double-quoted keys.');
+  }
+  if (!Array.isArray(records) || !records.length || records.length > 1000) {
+    throw new Error('Enter a JSON array with 1 to 1,000 objects.');
+  }
+  const columns = new Set();
+  for (const row of records) {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw new Error('Each row must be an object.');
+    for (const key of Object.keys(row)) {
+      if (!key.trim()) throw new Error('Use nonblank column names.');
+      columns.add(key);
+      if (columns.size > 100) throw new Error('Use at most 100 distinct columns.');
+    }
+  }
+  if (!columns.size) throw new Error('Include at least one column.');
+  function cell(value) {
+    if (value == null) return '';
+    if (typeof value === 'object') throw new Error('Flatten nested objects and arrays first.');
+    if (typeof value === 'number' && (!Number.isFinite(value) || Math.abs(value) > Number.MAX_SAFE_INTEGER)) {
+      throw new Error('Quote large numbers as strings to preserve digits.');
+    }
+    if (typeof value === 'string' && /^[\s\uFEFF]*[=+@-]/.test(value)) {
+      throw new Error('Remove formula-like text starting with =, +, - or @ before exporting.');
+    }
+    const text = String(value);
+    return /[",\r\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
+  }
+  const keys = Array.from(columns);
+  const csv = [keys.map(cell).join(',')];
+  for (const row of records) {
+    csv.push(keys.map(key => cell(Object.hasOwn(row, key) ? row[key] : null)).join(','));
+  }
+  return csv.join('\r\n');
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -533,7 +620,8 @@ const actions = {
   averageRevenue, annualGrowth, decimalHours, aspectRatio, uniqueLines,
   runway, billableRate, weightedAverage, colorContrast, slugify,
   campaignUrl, payback, workingDays, unitPrice, escapeHtml,
-  queryPairs, lifetimeValue, orderValue, linesToJson, clickCost
+  queryPairs, lifetimeValue, orderValue, linesToJson, clickCost,
+  retention, reorderPoint, clickRate, fluidType, jsonToCsv
 };
 function clearResult() {
   output.textContent = '';

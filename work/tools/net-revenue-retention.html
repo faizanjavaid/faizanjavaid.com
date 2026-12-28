@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Net Revenue Retention Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare net and gross revenue retention for the same subscription customers after upgrades, downgrades and cancellations.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/net-revenue-retention.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261228-1955" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Net Revenue Retention Calculator</h1>
+    <p>Compare net and gross revenue retention for the same subscription customers after upgrades, downgrades and cancellations.</p>
+    <form id="tool" data-tool="retention" autocomplete="off" onsubmit="return false">
+      <label>Starting monthly recurring revenue
+        <input name="startingMrr" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Revenue lost to cancellations
+        <input name="lostMrr" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Revenue lost to downgrades
+        <input name="downgrades" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Revenue gained from upgrades
+        <input name="upgrades" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Start with 10,000 in monthly revenue. Cancellations of 500 and downgrades of 300 leave 9,200, or 92% gross retention. Upgrades of 1,200 bring net retention to 104%.</p>
+    <h2>Input guidelines</h2>
+    <p>Include only accounts paying at the beginning. Exclude new customers. Enter zero for any missing movement. Use one currency, up to nine whole digits and two decimals. Starting revenue must exceed zero. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
