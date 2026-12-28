@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Special Character Encoder | Faizan Javaid</title>
+  <meta name="description" content="Escape angle brackets, ampersands and both kinds of quotes to display HTML snippets as text in a web page.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/html-encoder.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>HTML Special Character Encoder</h1>
+    <p>Escape angle brackets, ampersands and both kinds of quotes to display HTML snippets as text in a web page.</p>
+    <form id="tool" data-tool="escapeHtml" autocomplete="off" onsubmit="return false">
+      <label>Plain text or markup
+        <textarea name="snippet" rows="6" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Encode</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>The text A &amp; B becomes A&amp;amp; B. A literal &lt;br&gt; becomes &amp;lt;br&amp;gt; so a browser can display the tag as text.</p>
+    <h2>Input guidelines</h2>
+    <p>Paste up to 50,000 UTF-16 code units of raw text. Existing entities are escaped again. Use this for HTML text only. Scripts, styles and URL values require their own escaping rules. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

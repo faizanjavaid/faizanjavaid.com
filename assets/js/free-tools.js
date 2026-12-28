@@ -389,12 +389,85 @@ function slugify() {
   return slug;
 }
 
+function campaignUrl() {
+  const raw = fields.namedItem('destination').value.trim();
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error('Enter a complete HTTP or HTTPS address.');
+  }
+  if (!/^https?:\/\/[^/\\\s]/i.test(raw) || url.username || url.password || /\s/.test(raw)) {
+    throw new Error('Use an HTTP or HTTPS link without credentials or spaces.');
+  }
+  for (const key of ['source', 'medium', 'campaign', 'term', 'content']) {
+    const value = fields.namedItem('tag_' + key).value.trim();
+    if (!value && ['source', 'medium', 'campaign'].includes(key)) {
+      throw new Error('Provide a source, medium and campaign name.');
+    }
+    if (value) url.searchParams.set('utm_' + key, value);
+    else url.searchParams.delete('utm_' + key);
+  }
+  return url.href;
+}
+
+function payback() {
+  const cost = cents('acquisition');
+  const sales = cents('monthlySales');
+  const service = cents('monthlyCost');
+  const gross = sales - service;
+  if (!cost) return 'Payback period: 0 months (no acquisition cost).';
+  if (gross <= 0) throw new Error('Monthly revenue must exceed direct costs to recover the acquisition cost.');
+  return 'Monthly gross profit: ' + hundredths(gross, 1) +
+    '\nPayback period (months): ' + hundredths(cost * 100, gross) +
+    '\nWhole billing periods needed: ' + Math.ceil(cost / gross);
+}
+
+function workingDays() {
+  const start = fields.namedItem('startDate').valueAsNumber;
+  const days = count('days', 'business day');
+  if (days > 1000000) throw new Error('Use up to 1,000,000 working days.');
+  const date = new Date(start);
+  let remaining = days;
+  // Consume a weekend start separately so five days from Saturday ends on Friday.
+  if (remaining && [0, 6].includes(date.getUTCDay())) {
+    date.setUTCDate(date.getUTCDate() + (date.getUTCDay() === 6 ? 2 : 1));
+    remaining--;
+  }
+  const tail = remaining % 5;
+  const weekend = date.getUTCDay() + tail > 5 ? 2 : 0;
+  date.setUTCDate(date.getUTCDate() + Math.floor(remaining / 5) * 7 + tail + weekend);
+  if (date.getUTCFullYear() > 9999) throw new Error('Choose a date that ends before year 10000.');
+  return 'End date: ' + date.toISOString().slice(0, 10) +
+    '\nElapsed calendar days: ' + (date.getTime() - start) / 86400000;
+}
+
+function unitPrice() {
+  const priceA = cents('priceA');
+  const priceB = cents('priceB');
+  const unitsA = count('unitsA', 'unit');
+  const unitsB = count('unitsB', 'unit');
+  if (!unitsA || !unitsB) throw new Error('Both quantities must be positive.');
+  // Compare exact fractions even when displayed unit prices round to the same value.
+  const left = BigInt(priceA) * BigInt(unitsB);
+  const right = BigInt(priceB) * BigInt(unitsA);
+  const verdict = left === right ? 'Equal unit prices' : (left < right ? 'A' : 'B') + ' costs less per unit';
+  return verdict + '\nA per unit: ' + (priceA / 100 / unitsA).toFixed(6) +
+    '\nB per unit: ' + (priceB / 100 / unitsB).toFixed(6);
+}
+
+function escapeHtml() {
+  const escapes = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+  return fields.namedItem('snippet').value.replace(/[&<>"']/g, character => escapes[character]);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
   acquisitionCost, vat, dateDifference, cssLength, csvToJson,
   averageRevenue, annualGrowth, decimalHours, aspectRatio, uniqueLines,
-  runway, billableRate, weightedAverage, colorContrast, slugify
+  runway, billableRate, weightedAverage, colorContrast, slugify,
+  campaignUrl, payback, workingDays, unitPrice, escapeHtml
 };
 function clearResult() {
   output.textContent = '';

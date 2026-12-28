@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit Price Comparison Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare two package sizes using the same unit of measure and find the better price per item, gram or milliliter.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/unit-price.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Unit Price Comparison Calculator</h1>
+    <p>Compare two package sizes using the same unit of measure and find the better price per item, gram or milliliter.</p>
+    <form id="tool" data-tool="unitPrice" autocomplete="off" onsubmit="return false">
+      <label>Pack A price
+        <input name="priceA" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Pack A quantity
+        <input name="unitsA" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Pack B price
+        <input name="priceB" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Pack B quantity
+        <input name="unitsB" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Compare</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A 500 g pack for 4 costs 0.008 per gram. A 750 g pack for 5.25 costs 0.007 per gram, so pack B is cheaper per gram.</p>
+    <h2>Input guidelines</h2>
+    <p>Use the same currency and units for both packs. Enter up to nine whole digits and two decimals for prices. Quantities must be whole numbers from 1 to 999,999,999. The comparison uses exact ratios before rounding displayed prices to six decimals. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

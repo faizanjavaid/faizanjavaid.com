@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTM Campaign URL Builder | Faizan Javaid</title>
+  <meta name="description" content="Tag a landing page for email, ads or social campaigns while keeping existing query parameters and the page fragment.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/utm-builder.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>UTM Campaign URL Builder</h1>
+    <p>Tag a landing page for email, ads or social campaigns while keeping existing query parameters and the page fragment.</p>
+    <form id="tool" data-tool="campaignUrl" autocomplete="off" onsubmit="return false">
+      <label>Destination URL
+        <input name="destination" inputmode="url" maxlength="2048" required>
+      </label>
+      <label>Campaign source
+        <input name="tag_source" inputmode="text" maxlength="120" required>
+      </label>
+      <label>Campaign medium
+        <input name="tag_medium" inputmode="text" maxlength="120" required>
+      </label>
+      <label>Campaign name
+        <input name="tag_campaign" inputmode="text" maxlength="120" required>
+      </label>
+      <label>Search term (optional)
+        <input name="tag_term" inputmode="text" maxlength="120">
+      </label>
+      <label>Creative variant (optional)
+        <input name="tag_content" inputmode="text" maxlength="120">
+      </label>
+      <button type="submit">Build URL</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For https://example.com/shop?item=2#details, use newsletter, email and winter sale. The link keeps item=2 and places utm_campaign=winter+sale before #details.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter an absolute HTTP or HTTPS address up to 2,048 characters and tags up to 120 characters each. This replaces the five lowercase UTM keys and removes blank optional tags. Query encoding can change. Use unsigned public links and keep personal data out of tags. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

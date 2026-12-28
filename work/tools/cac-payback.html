@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAC Payback Period Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate how many months of gross profit it takes to recover the cost of acquiring a paying customer.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/cac-payback.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>CAC Payback Period Calculator</h1>
+    <p>Estimate how many months of gross profit it takes to recover the cost of acquiring a paying customer.</p>
+    <form id="tool" data-tool="payback" autocomplete="off" onsubmit="return false">
+      <label>Acquisition cost per customer
+        <input name="acquisition" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Monthly revenue per customer
+        <input name="monthlySales" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Monthly direct cost per customer
+        <input name="monthlyCost" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A customer paying 100 per month with 20 in monthly service costs contributes 80. Recovering 500 takes 6.25 months, or seven full billing periods.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency, up to nine whole digits and two decimal places. The estimate assumes constant monthly amounts and a customer who stays through payback. Fractional months round to two decimals. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

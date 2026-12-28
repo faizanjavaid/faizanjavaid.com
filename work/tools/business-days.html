@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Days Calculator | Faizan Javaid</title>
+  <meta name="description" content="Add working days to a project start date and see the delivery date and the total calendar days elapsed.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/business-days.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=6" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Business Days Calculator</h1>
+    <p>Add working days to a project start date and see the delivery date and the total calendar days elapsed.</p>
+    <form id="tool" data-tool="workingDays" autocomplete="off" onsubmit="return false">
+      <label>Start date
+        <input name="startDate" type="date" min="0001-01-01" max="9999-12-31" required>
+      </label>
+      <label>Business days to add
+        <input name="days" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Starting on Friday, January 1, 2027, adding one working day reaches Monday, January 4. Three calendar days have passed.</p>
+    <h2>Input guidelines</h2>
+    <p>Choose a date from year 0001 to 9999. Enter 0 to 1,000,000 whole days. Counting starts the next day and skips Saturdays and Sundays. Zero keeps the original date. Public holidays count as weekdays when they fall Monday to Friday. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
