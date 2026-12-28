@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Two Lists | Faizan Javaid</title>
+  <meta name="description" content="Find entries missing from either list and see shared values when reconciling product IDs, tags or import records.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/compare-lists.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0203" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Compare Two Lists</h1>
+    <p>Find entries missing from either list and see shared values when reconciling product IDs, tags or import records.</p>
+    <form id="tool" data-tool="compareLists" autocomplete="off" onsubmit="return false">
+      <label>List A, one entry per line
+        <textarea name="listA" rows="5" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <label>List B, one entry per line
+        <textarea name="listB" rows="5" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Compare</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For A with 001 and 002 and B with 002 and 003, only A contains 001, only B contains 003, and both contain 002.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter 1 to 5,000 nonblank lines and up to 50,000 UTF-16 code units per list. Matching is case sensitive. Outer spaces, blank rows and repeats are removed. Results follow first appearance, using A for shared entries. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

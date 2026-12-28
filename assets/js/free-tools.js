@@ -613,6 +613,81 @@ function jsonToCsv() {
   return csv.join('\r\n');
 }
 
+function feeGrossUp() {
+  const target = cents('targetNet');
+  const fixed = cents('flatFee');
+  const rate = cents('feePercent');
+  if (rate >= 10000) throw new Error('Use a fee percentage below 100.');
+  const fee = amount => fixed + Math.round(amount * rate / 10000);
+  // Find the first cent that covers the target after rounding the fee.
+  let low = target + fixed;
+  let high = 99999999999;
+  if (high - fee(high) < target) throw new Error('The charge would exceed 999999999.99.');
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (middle - fee(middle) >= target) high = middle;
+    else low = middle + 1;
+  }
+  return 'Minimum charge: ' + hundredths(low, 1) + '\nProcessing fee: ' + hundredths(fee(low), 1) +
+    '\nNet proceeds: ' + hundredths(low - fee(low), 1);
+}
+
+function downtimeBudget() {
+  const days = count('windowDays', 'day');
+  const raw = fields.namedItem('uptimeGoal').value.trim();
+  if (!days || days > 366) throw new Error('Use a period of 1 to 366 days.');
+  if (!/^\d{1,3}(?:\.\d{1,6})?$/.test(raw) || Number(raw) > 100) {
+    throw new Error('Use 0 to 100 percent with up to six decimals.');
+  }
+  const gap = 100000000 - Math.round(Number(raw) * 1000000);
+  const milliseconds = Math.floor(days * 86400000 * gap / 100000000);
+  const hours = Math.floor(milliseconds / 3600000);
+  const minutes = Math.floor(milliseconds / 60000) % 60;
+  return 'Allowed downtime: ' + hours + 'h ' + minutes + 'm ' +
+    ((milliseconds % 60000) / 1000).toFixed(3) + 's\nTotal milliseconds: ' + milliseconds;
+}
+
+function compareLists() {
+  function entries(name) {
+    const lines = fields.namedItem(name).value.split('\n').map(line => line.trim()).filter(Boolean);
+    if (!lines.length || lines.length > 5000) throw new Error('Use 1 to 5,000 nonblank lines per list.');
+    return new Set(lines);
+  }
+  const left = entries('listA');
+  const right = entries('listB');
+  function group(label, items) {
+    return label + ' (' + items.length + ')' + (items.length ? '\n' + items.join('\n') : '');
+  }
+  return [
+    group('Only in A', [...left].filter(item => !right.has(item))),
+    group('Only in B', [...right].filter(item => !left.has(item))),
+    group('In both', [...left].filter(item => right.has(item)))
+  ].join('\n\n');
+}
+
+function inventoryTurns() {
+  const salesCost = cents('goodsCost');
+  const total = cents('openingStock') + cents('closingStock');
+  const days = count('periodDays', 'day');
+  if (!total) throw new Error('Average inventory must be positive.');
+  if (!days || days > 366) throw new Error('Use a period of 1 to 366 days.');
+  return 'Inventory turnover: ' + hundredths(salesCost * 200, total) + '×' +
+    '\nDays per turn: ' + (salesCost ? hundredths(days * total * 50, salesCost) : 'Undefined with zero sales cost');
+}
+
+function identifierCases() {
+  const raw = fields.namedItem('identifier').value.trim();
+  if (!/^[a-zA-Z][a-zA-Z0-9 _-]{0,199}$/.test(raw)) {
+    throw new Error('Start with an ASCII letter and use only letters, digits, spaces, underscores or hyphens.');
+  }
+  const words = raw.replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[ _-]+/).filter(Boolean);
+  const capitalized = words.map(word => word[0].toUpperCase() + word.slice(1));
+  return 'camelCase: ' + words[0] + capitalized.slice(1).join('') +
+    '\nPascalCase: ' + capitalized.join('') + '\nsnake_case: ' + words.join('_') +
+    '\nCONSTANT_CASE: ' + words.join('_').toUpperCase();
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -621,7 +696,8 @@ const actions = {
   runway, billableRate, weightedAverage, colorContrast, slugify,
   campaignUrl, payback, workingDays, unitPrice, escapeHtml,
   queryPairs, lifetimeValue, orderValue, linesToJson, clickCost,
-  retention, reorderPoint, clickRate, fluidType, jsonToCsv
+  retention, reorderPoint, clickRate, fluidType, jsonToCsv,
+  feeGrossUp, downtimeBudget, compareLists, inventoryTurns, identifierCases
 };
 function clearResult() {
   output.textContent = '';

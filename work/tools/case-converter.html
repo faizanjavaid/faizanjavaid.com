@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Identifier Case Converter | Faizan Javaid</title>
+  <meta name="description" content="Convert a class name, database field or label into camelCase, PascalCase, snake_case and CONSTANT_CASE.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/case-converter.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0203" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Code Identifier Case Converter</h1>
+    <p>Convert a class name, database field or label into camelCase, PascalCase, snake_case and CONSTANT_CASE.</p>
+    <form id="tool" data-tool="identifierCases" autocomplete="off" onsubmit="return false">
+      <label>Name or label
+        <input name="identifier" inputmode="text" maxlength="200" required>
+      </label>
+      <button type="submit">Convert</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>HTTPServerID becomes httpServerId, HttpServerId, http_server_id and HTTP_SERVER_ID. An acronym followed by a capitalized word splits before that word.</p>
+    <h2>Input guidelines</h2>
+    <p>Start with an English letter. Use up to 200 ASCII letters, digits, spaces, hyphens or underscores. Digits stay attached to the preceding word. Check reserved words and naming conflicts in your project. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

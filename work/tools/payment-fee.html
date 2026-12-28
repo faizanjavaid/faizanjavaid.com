@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment Fee Gross-Up Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find the smallest charge that leaves your target amount after a percentage fee and a fixed transaction fee.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/payment-fee.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0203" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Payment Fee Gross-Up Calculator</h1>
+    <p>Find the smallest charge that leaves your target amount after a percentage fee and a fixed transaction fee.</p>
+    <form id="tool" data-tool="feeGrossUp" autocomplete="off" onsubmit="return false">
+      <label>Desired net amount
+        <input name="targetNet" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Processing rate (%)
+        <input name="feePercent" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Fixed fee per transaction
+        <input name="flatFee" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>To keep 100 at 2.9% plus 0.30, charge 103.30. The rounded fee is 3.30. Charging 103.29 leaves 99.99.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency with two decimal places, up to nine whole digits and a rate below 100%. The fee rounds half up to cents per payment. The maximum charge is 999999999.99. Excludes extra fees and taxes. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

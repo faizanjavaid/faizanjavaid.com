@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLA Uptime Calculator | Faizan Javaid</title>
+  <meta name="description" content="Calculate how much downtime a service can have during a reporting window while meeting its uptime target.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/uptime-calculator.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0203" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>SLA Uptime Calculator</h1>
+    <p>Calculate how much downtime a service can have during a reporting window while meeting its uptime target.</p>
+    <form id="tool" data-tool="downtimeBudget" autocomplete="off" onsubmit="return false">
+      <label>Uptime target (%)
+        <input name="uptimeGoal" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Reporting period in days
+        <input name="windowDays" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For 99.9% availability over 30 days, multiply 43,200 minutes by 0.001. That leaves 43 minutes and 12 seconds of downtime.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter 0 to 100 percent with up to six decimal places and 1 to 366 whole days. Each day counts as 24 hours. The budget rounds down to whole milliseconds and includes scheduled maintenance. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
