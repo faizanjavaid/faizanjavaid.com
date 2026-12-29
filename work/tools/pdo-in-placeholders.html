@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP PDO IN Clause Placeholder Generator | Faizan Javaid</title>
+  <meta name="description" content="Generate a SQL IN clause with one positional placeholder per nonblank line and check how many values to bind in PHP PDO.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/pdo-in-placeholders.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>PHP PDO IN Clause Placeholder Generator</h1>
+    <p>Generate a SQL IN clause with one positional placeholder per nonblank line and check how many values to bind in PHP PDO.</p>
+    <form id="tool" data-tool="pdoList" autocomplete="off" onsubmit="return false">
+      <label>One value per line
+        <textarea name="bindings" rows="6" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Generate placeholders</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Three lines containing 7, 12 and 12 produce IN (?, ?, ?) with three bindings. Repeated values each need their own position.</p>
+    <h2>Input guidelines</h2>
+    <p>Use up to 1,000 nonblank lines and 50,000 UTF-16 units. Commas stay within a line. Bind each original nonblank value separately in order when executing your prepared statement. Check your database parameter limit. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

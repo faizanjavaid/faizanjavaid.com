@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billable Utilization Calculator | Faizan Javaid</title>
+  <meta name="description" content="Calculate what percentage of available hours went to billable client work and how many hours went to other activities.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/billable-utilization.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Billable Utilization Calculator</h1>
+    <p>Calculate what percentage of available hours went to billable client work and how many hours went to other activities.</p>
+    <form id="tool" data-tool="utilization" autocomplete="off" onsubmit="return false">
+      <label>Available working hours
+        <input name="availableHours" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Billable client hours
+        <input name="billableHours" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With 120 billable hours out of 160 available, utilization is 75% and 40 hours remain for other work.</p>
+    <h2>Input guidelines</h2>
+    <p>Use the same team and period for both totals. Exclude leave from available hours and include any overtime worked. Enter up to nine whole digits and two decimals in hours. Available hours must be positive and cover all billable time. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

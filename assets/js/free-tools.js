@@ -789,6 +789,73 @@ function leadCost() {
   return 'Cost per lead: ' + hundredths(spend, leads);
 }
 
+function laravelPaths() {
+  const raw = fields.namedItem('payload').value;
+  if (raw.length > 50000) throw new Error('Use up to 50,000 characters.');
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw new Error('Enter valid JSON.');
+  }
+  if (!data || typeof data !== 'object' || !Object.keys(data).length) {
+    throw new Error('Start with a nonempty JSON object or array.');
+  }
+  const paths = [];
+  function visit(value, path) {
+    if (path.length > 32) throw new Error('Use up to 32 levels.');
+    if (value && typeof value === 'object' && Object.keys(value).length) {
+      for (const [key, child] of Object.entries(value)) {
+        if (!key.trim() || /[.*\\\x00-\x1f]/.test(key)) {
+          throw new Error('Avoid blank keys, dots, asterisks, backslashes and control characters.');
+        }
+        visit(child, [...path, key]);
+      }
+      return;
+    }
+    if (paths.length >= 1000) throw new Error('Use up to 1,000 paths.');
+    paths.push(path.join('.'));
+  }
+  visit(data, []);
+  return paths.join('\n');
+}
+
+function pdoList() {
+  const lines = fields.namedItem('bindings').value.split('\n').filter(line => line.trim());
+  if (!lines.length || lines.length > 1000) throw new Error('Use 1 to 1,000 nonblank lines.');
+  return 'IN (' + Array(lines.length).fill('?').join(', ') + ')\nBindings: ' + lines.length;
+}
+
+function annualSavings() {
+  const year = cents('monthlyPrice') * 12;
+  const annual = cents('annualPrice');
+  if (!year) throw new Error('Enter a positive monthly price.');
+  const difference = year - annual;
+  return 'Annual plan per month: ' + hundredths(annual, 12) +
+    (difference < 0 ? '\nExtra yearly cost: ' : '\nYearly savings: ') +
+    (Math.abs(difference) / 100).toFixed(2) +
+    ' (' + hundredths(Math.abs(difference) * 10000, year) + '%)';
+}
+
+function utilization() {
+  const available = cents('availableHours');
+  const billed = cents('billableHours');
+  if (!available) throw new Error('Enter positive available hours.');
+  if (billed > available) throw new Error('Billable hours exceed available hours.');
+  return 'Billable utilization: ' + hundredths(billed * 10000, available) +
+    '%\nNon-billable hours: ' + ((available - billed) / 100).toFixed(2);
+}
+
+function cartAbandonment() {
+  const carts = count('createdCarts', 'cart');
+  const purchases = count('convertedCarts', 'cart');
+  if (!carts) throw new Error('Enter at least one cart.');
+  if (purchases > carts) throw new Error('Completed carts exceed created carts.');
+  const abandoned = carts - purchases;
+  return 'Abandoned carts: ' + abandoned + '\nAbandonment rate: ' +
+    hundredths(abandoned * 10000, carts) + '%';
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -800,7 +867,8 @@ const actions = {
   retention, reorderPoint, clickRate, fluidType, jsonToCsv,
   feeGrossUp, downtimeBudget, compareLists, inventoryTurns, identifierCases,
   uploadLimits, pageOffset, valueToCost, salesOutstanding, impressionCost,
-  queueTimeout, gridWidth, quickRatio, targetPrice, leadCost
+  queueTimeout, gridWidth, quickRatio, targetPrice, leadCost,
+  laravelPaths, pdoList, annualSavings, utilization, cartAbandonment
 };
 function clearResult() {
   output.textContent = '';

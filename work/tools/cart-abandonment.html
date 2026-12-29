@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart Abandonment Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Measure how many shopping carts failed to become orders and what percentage of created carts they represent.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/cart-abandonment.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Shopping Cart Abandonment Rate Calculator</h1>
+    <p>Measure how many shopping carts failed to become orders and what percentage of created carts they represent.</p>
+    <form id="tool" data-tool="cartAbandonment" autocomplete="off" onsubmit="return false">
+      <label>Unique carts created
+        <input name="createdCarts" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Carts that became orders
+        <input name="convertedCarts" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>If 75 of 250 carts become orders, 175 remain abandoned. Dividing 175 by 250 gives a 70% abandonment rate.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one group of carts and a consistent purchase window. Count each cart once, including carts that never reached checkout. Enter 1 to 999,999,999 whole carts and a completed count from zero to the total. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

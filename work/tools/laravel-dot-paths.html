@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel JSON Dot Path Finder | Faizan Javaid</title>
+  <meta name="description" content="Turn a JSON request into Laravel field paths with explicit array indexes for debugging validation errors.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/laravel-dot-paths.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Laravel JSON Dot Path Finder</h1>
+    <p>Turn a JSON request into Laravel field paths with explicit array indexes for debugging validation errors.</p>
+    <form id="tool" data-tool="laravelPaths" autocomplete="off" onsubmit="return false">
+      <label>JSON object or array
+        <textarea name="payload" rows="6" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <button type="submit">Find paths</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For {"items":[{"sku":"A1"},{"sku":"B2"}]}, the paths are items.0.sku and items.1.sku. Only field paths appear in the result.</p>
+    <h2>Input guidelines</h2>
+    <p>Use unique keys. Repeated keys keep the last value. Empty nested arrays and objects count as leaves. Avoid blank keys, dots, asterisks, backslashes and control characters. Limits are 50,000 UTF-16 units, 32 levels and 1,000 paths. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
