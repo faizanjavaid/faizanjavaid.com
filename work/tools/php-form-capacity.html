@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP max_input_vars Form Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate how many repeating rows a PHP form can submit before exceeding max_input_vars, including fixed fields and hidden inputs.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/php-form-capacity.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0202" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>PHP max_input_vars Form Calculator</h1>
+    <p>Estimate how many repeating rows a PHP form can submit before exceeding max_input_vars, including fixed fields and hidden inputs.</p>
+    <form id="tool" data-tool="formCapacity" autocomplete="off" onsubmit="return false">
+      <label>PHP max_input_vars limit
+        <input name="inputLimit" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Fixed fields submitted once
+        <input name="fixedInputs" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Fields submitted per row
+        <input name="rowInputs" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Rows to submit
+        <input name="rowTotal" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Check capacity</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With a limit of 1,000 and 10 fixed fields, 990 slots remain. Eight fields per row allow 123 complete rows. A 124th row would put the form two variables over the limit.</p>
+    <h2>Input guidelines</h2>
+    <p>Count submitted POST values, including a Laravel CSRF field and each nested array entry. Exclude disabled fields and unchecked checkboxes. Use whole numbers up to nine digits and positive limits and row sizes. This estimate assumes identical rows and does not check request size or nesting limits. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

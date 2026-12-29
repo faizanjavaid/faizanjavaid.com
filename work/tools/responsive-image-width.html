@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Image Width Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find the smallest available image width that covers a CSS slot at a chosen device pixel ratio and see any shortfall.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/responsive-image-width.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0202" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Responsive Image Width Calculator</h1>
+    <p>Find the smallest available image width that covers a CSS slot at a chosen device pixel ratio and see any shortfall.</p>
+    <form id="tool" data-tool="imageCandidate" autocomplete="off" onsubmit="return false">
+      <label>Rendered width in CSS pixels
+        <input name="slotWidth" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Device pixel ratio
+        <input name="pixelRatio" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Available image widths in pixels, separated by commas
+        <input name="widths" inputmode="text" maxlength="550" required>
+      </label>
+      <button type="submit">Find width</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A 375 px slot on a 2x screen needs 750 image pixels. From 480, 768 and 1200, the smallest width that meets the target is 768w.</p>
+    <h2>Input guidelines</h2>
+    <p>Use positive whole widths up to nine digits without leading zeros. Enter 1 to 50 widths and a pixel ratio of 0.01 to 10 with up to two decimals. The target rounds up. This estimates width for srcset planning. Browser selection can vary with layout and network conditions. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order and Revenue Refund Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare the share of orders that received a refund with the share of sales returned to customers, including partial refunds.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/refund-rate.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0202" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Order and Revenue Refund Rate Calculator</h1>
+    <p>Compare the share of orders that received a refund with the share of sales returned to customers, including partial refunds.</p>
+    <form id="tool" data-tool="refundRates" autocomplete="off" onsubmit="return false">
+      <label>Total paid orders
+        <input name="totalOrders" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Unique orders with refunds
+        <input name="refundedOrders" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Sales before refunds
+        <input name="grossSales" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Total amount refunded
+        <input name="refundValue" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>If 5 of 100 orders receive refunds totaling 120 on sales of 4,000, the order refund rate is 5% and the sales refund rate is 3%. Sales after refunds are 3,880.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one group of paid orders, one currency and a consistent refund window. Count each refunded order once and sum all its refunds. Use positive totals, whole counts up to nine digits and amounts with up to nine whole digits and two decimals. Enter zero in both refund fields for no refunds. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

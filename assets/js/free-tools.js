@@ -856,6 +856,75 @@ function cartAbandonment() {
     hundredths(abandoned * 10000, carts) + '%';
 }
 
+function formCapacity() {
+  const limit = count('inputLimit', 'variable');
+  const fixed = count('fixedInputs', 'fixed field');
+  const perRow = count('rowInputs', 'field');
+  const rows = count('rowTotal', 'row');
+  if (!limit || !perRow) throw new Error('Use a positive limit and at least one field per row.');
+  const maxRows = Math.max(0, Math.floor((limit - fixed) / perRow));
+  // A large row count times the fields per row can exceed Number precision.
+  const total = BigInt(fixed) + BigInt(perRow) * BigInt(rows);
+  const remaining = BigInt(limit) - total;
+  return 'Submitted variables: ' + total + '\nMaximum complete rows: ' + maxRows +
+    (remaining < 0n ? '\nOver limit by: ' + (-remaining) : '\nUnused slots: ' + remaining);
+}
+
+function imageCandidate() {
+  const slot = count('slotWidth', 'pixel');
+  const density = cents('pixelRatio');
+  if (!slot || !density || density > 1000) throw new Error('Use a positive width and a pixel ratio from 0.01 to 10.');
+  const sizes = fields.namedItem('widths').value.split(',').map(item => item.trim());
+  if (sizes.length > 50 || sizes.some(item => !/^[1-9]\d{0,8}$/.test(item))) {
+    throw new Error('Use 1 to 50 comma-separated positive whole widths without leading zeros.');
+  }
+  const target = Math.ceil(slot * density / 100);
+  const widths = sizes.map(Number).sort((a, b) => a - b);
+  const match = widths.find(width => width >= target);
+  return 'Target width: ' + target + ' px\n' + (match
+    ? 'Smallest suitable candidate: ' + match + 'w'
+    : 'Largest candidate falls short by ' + (target - widths.at(-1)) + ' px.');
+}
+
+function ruleOfForty() {
+  function percentage(name) {
+    const raw = fields.namedItem(name).value.trim();
+    if (!/^-?\d{1,4}(?:\.\d{1,2})?$/.test(raw)) {
+      throw new Error('Enter signed percentages with up to four whole digits and two decimals.');
+    }
+    return Math.round(Number(raw) * 100);
+  }
+  const score = percentage('growthRate') + percentage('ebitdaMargin');
+  const gap = score - 4000;
+  const comparison = gap === 0 ? 'Exactly at 40' :
+    (Math.abs(gap) / 100).toFixed(2) + ' points ' + (gap > 0 ? 'above' : 'below') + ' 40';
+  return 'Rule of 40 score: ' + (score / 100).toFixed(2) + '%\n' + comparison;
+}
+
+function projectEstimate() {
+  const low = cents('optimistic');
+  const likely = cents('mostLikely');
+  const high = cents('pessimistic');
+  if (!high || low > likely || likely > high) {
+    throw new Error('Keep estimates in ascending order and use a positive upper estimate.');
+  }
+  return 'Expected hours: ' + hundredths(low + 4 * likely + high, 6) +
+    '\nEstimated standard deviation: ' + hundredths(high - low, 6) + ' hours';
+}
+
+function refundRates() {
+  const orders = count('totalOrders', 'order');
+  const refunded = count('refundedOrders', 'order');
+  const sales = cents('grossSales');
+  const refunds = cents('refundValue');
+  if (!orders || !sales) throw new Error('Enter positive orders and sales.');
+  if (refunded > orders || refunds > sales) throw new Error('Refunds exceed the original totals.');
+  if (Boolean(refunded) !== Boolean(refunds)) throw new Error('Check both refund counts and amounts.');
+  return 'Orders refunded: ' + hundredths(refunded * 10000, orders) +
+    '%\nSales refunded: ' + hundredths(refunds * 10000, sales) +
+    '%\nSales after refunds: ' + ((sales - refunds) / 100).toFixed(2);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -868,7 +937,8 @@ const actions = {
   feeGrossUp, downtimeBudget, compareLists, inventoryTurns, identifierCases,
   uploadLimits, pageOffset, valueToCost, salesOutstanding, impressionCost,
   queueTimeout, gridWidth, quickRatio, targetPrice, leadCost,
-  laravelPaths, pdoList, annualSavings, utilization, cartAbandonment
+  laravelPaths, pdoList, annualSavings, utilization, cartAbandonment,
+  formCapacity, imageCandidate, ruleOfForty, projectEstimate, refundRates
 };
 function clearResult() {
   output.textContent = '';

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS Rule of 40 Calculator | Faizan Javaid</title>
+  <meta name="description" content="Add annual revenue growth to EBITDA margin and see how many percentage points your SaaS business sits above or below 40.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/rule-of-40.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0202" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>SaaS Rule of 40 Calculator</h1>
+    <p>Add annual revenue growth to EBITDA margin and see how many percentage points your SaaS business sits above or below 40.</p>
+    <form id="tool" data-tool="ruleOfForty" autocomplete="off" onsubmit="return false">
+      <label>Year-over-year revenue growth (%)
+        <input name="growthRate" inputmode="text" maxlength="24" required>
+      </label>
+      <label>EBITDA margin (%)
+        <input name="ebitdaMargin" inputmode="text" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Growing revenue by 52% with an EBITDA margin of -8% gives a score of 44%, four percentage points above 40.</p>
+    <h2>Input guidelines</h2>
+    <p>Use the same annual period for both rates. Enter 15 for 15% and a minus sign for losses or declines. Use up to four whole digits and two decimals. This version uses EBITDA margin. The benchmark is a comparison point for subscription businesses. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

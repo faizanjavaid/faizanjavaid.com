@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PERT Project Time Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate task hours and uncertainty from optimistic, most likely and pessimistic estimates for a software project or client quote.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/pert-estimate.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0202" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>PERT Project Time Calculator</h1>
+    <p>Estimate task hours and uncertainty from optimistic, most likely and pessimistic estimates for a software project or client quote.</p>
+    <form id="tool" data-tool="projectEstimate" autocomplete="off" onsubmit="return false">
+      <label>Optimistic hours
+        <input name="optimistic" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Most likely hours
+        <input name="mostLikely" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Pessimistic hours
+        <input name="pessimistic" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For 2, 5 and 14 hours, give the middle estimate four times the weight. Divide (2 + 4 × 5 + 14) by 6 for 6 expected hours. The estimated standard deviation is (14 − 2) ÷ 6 = 2 hours.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one task and the same scope throughout. Enter nonnegative hours in ascending order, with up to nine whole digits and two decimals. Equal estimates are allowed. The upper estimate must be positive. The spread describes uncertainty and cannot guarantee a delivery date. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
