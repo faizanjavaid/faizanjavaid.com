@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel Queue Timeout Checker | Faizan Javaid</title>
+  <meta name="description" content="Compare a Laravel job timeout with retry_after to see how much time the worker has to exit before a retry.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/laravel-queue-timeout.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1404" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Laravel Queue Timeout Checker</h1>
+    <p>Compare a Laravel job timeout with retry_after to see how much time the worker has to exit before a retry.</p>
+    <form id="tool" data-tool="queueTimeout" autocomplete="off" onsubmit="return false">
+      <label>Effective job timeout (seconds)
+        <input name="timeoutSeconds" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Queue retry_after (seconds)
+        <input name="retryAfter" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A 60-second timeout and a 90-second retry interval leave 30 seconds for the worker to exit. Equal settings leave no buffer.</p>
+    <h2>Input guidelines</h2>
+    <p>For Redis or database queues, enter positive whole seconds up to nine digits. Use the job timeout if it overrides the worker setting. Allow several seconds of buffer. This checks timing only. SQS uses a separate visibility timeout. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Grid Column Width Calculator | Faizan Javaid</title>
+  <meta name="description" content="Calculate the width of each equal CSS grid column after subtracting the gaps from the available content width.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/css-grid-width.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1404" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>CSS Grid Column Width Calculator</h1>
+    <p>Calculate the width of each equal CSS grid column after subtracting the gaps from the available content width.</p>
+    <form id="tool" data-tool="gridWidth" autocomplete="off" onsubmit="return false">
+      <label>Container content width (px)
+        <input name="innerWidth" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Number of columns
+        <input name="columns" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Gap between columns (px)
+        <input name="gapWidth" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For a 1,200 px container with four columns and 20 px gaps, three gaps use 60 px. Each column gets 1,140 ÷ 4 = 285 px.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter whole numbers up to nine digits. Exclude padding and borders. Use at least one column and a positive width. A zero gap is allowed. This assumes equal tracks with no minimum size constraint. Widths round to two decimals. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

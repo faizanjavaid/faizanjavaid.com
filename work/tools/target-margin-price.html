@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Target Margin Selling Price Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find the minimum selling price that meets your target gross margin and see the gross profit per unit after rounding up.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/target-margin-price.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1404" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Target Margin Selling Price Calculator</h1>
+    <p>Find the minimum selling price that meets your target gross margin and see the gross profit per unit after rounding up.</p>
+    <form id="tool" data-tool="targetPrice" autocomplete="off" onsubmit="return false">
+      <label>Cost per unit
+        <input name="unitCost" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Target gross margin (%)
+        <input name="targetMargin" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A unit costing 10 at a 30% target margin needs a price of at least 10 ÷ 0.70. Rounding up to 14.29 leaves 4.29 in gross profit.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter a positive cost with up to nine whole digits and two decimal places. Use a margin from 0 to 99.99% of selling price. Include direct costs in the unit cost. The result assumes two decimal places and excludes sales tax. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

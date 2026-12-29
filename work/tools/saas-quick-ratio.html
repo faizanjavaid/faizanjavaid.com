@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS Quick Ratio Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare new and expansion MRR with cancellations and downgrades to see how much recurring revenue you gain for each unit lost.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/saas-quick-ratio.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-1404" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>SaaS Quick Ratio Calculator</h1>
+    <p>Compare new and expansion MRR with cancellations and downgrades to see how much recurring revenue you gain for each unit lost.</p>
+    <form id="tool" data-tool="quickRatio" autocomplete="off" onsubmit="return false">
+      <label>New monthly recurring revenue (MRR)
+        <input name="newMrr" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Expansion MRR
+        <input name="expansionMrr" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>MRR lost to cancellations
+        <input name="churnMrr" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>MRR lost to downgrades
+        <input name="contractionMrr" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Add 800 in new subscriptions and 200 in upgrades. Losing 150 to cancellations and 100 to downgrades gives a ratio of 1,000 ÷ 250 = 4.00 and a net gain of 750.</p>
+    <h2>Input guidelines</h2>
+    <p>Use positive amounts or zero in one currency for the same month. Enter losses as positive amounts. Exclude one-time fees and reactivations. With no losses the ratio is undefined. Use up to nine whole digits and two decimals. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

@@ -741,6 +741,54 @@ function impressionCost() {
   return 'Cost per 1,000 impressions: ' + hundredths(spend * 1000, impressions);
 }
 
+function queueTimeout() {
+  const timeout = count('timeoutSeconds', 'second');
+  const retry = count('retryAfter', 'second');
+  if (!timeout || !retry) throw new Error('Use positive timeout and retry values.');
+  if (timeout >= retry) {
+    throw new Error('The timeout must be shorter than retry_after. The same job could run twice.');
+  }
+  return 'Time between timeout and retry: ' + (retry - timeout) +
+    ' s\nAllow several seconds for the worker to exit before retry.';
+}
+
+function gridWidth() {
+  const width = count('innerWidth', 'pixel');
+  const columns = count('columns', 'column');
+  const gap = count('gapWidth', 'pixel');
+  if (!columns || !width) throw new Error('Use a positive width and column count.');
+  const gaps = (columns - 1) * gap;
+  if (gaps >= width) throw new Error('Column gaps leave no space for the tracks.');
+  return 'Column width: ' + hundredths((width - gaps) * 100, columns) +
+    ' px\nTotal gap width: ' + gaps + ' px';
+}
+
+function quickRatio() {
+  const gains = cents('newMrr') + cents('expansionMrr');
+  const losses = cents('churnMrr') + cents('contractionMrr');
+  if (!losses) return 'Ratio undefined with zero losses. MRR gained: ' + (gains / 100).toFixed(2);
+  return 'SaaS quick ratio: ' + hundredths(gains * 100, losses) +
+    '\nNet MRR change: ' + ((gains - losses) / 100).toFixed(2);
+}
+
+function targetPrice() {
+  const cost = cents('unitCost');
+  const target = cents('targetMargin');
+  if (!cost) throw new Error('Enter a positive unit cost.');
+  if (target >= 10000) throw new Error('Target margin must be below 100%.');
+  // Round up so the quoted price meets the requested margin.
+  const price = Math.ceil(cost * 10000 / (10000 - target));
+  return 'Minimum selling price: ' + (price / 100).toFixed(2) +
+    '\nGross profit per unit: ' + ((price - cost) / 100).toFixed(2);
+}
+
+function leadCost() {
+  const spend = cents('campaignSpend');
+  const leads = count('leads', 'lead');
+  if (!leads) throw new Error('Enter at least one lead.');
+  return 'Cost per lead: ' + hundredths(spend, leads);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -751,7 +799,8 @@ const actions = {
   queryPairs, lifetimeValue, orderValue, linesToJson, clickCost,
   retention, reorderPoint, clickRate, fluidType, jsonToCsv,
   feeGrossUp, downtimeBudget, compareLists, inventoryTurns, identifierCases,
-  uploadLimits, pageOffset, valueToCost, salesOutstanding, impressionCost
+  uploadLimits, pageOffset, valueToCost, salesOutstanding, impressionCost,
+  queueTimeout, gridWidth, quickRatio, targetPrice, leadCost
 };
 function clearResult() {
   output.textContent = '';
