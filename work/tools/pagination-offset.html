@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Pagination Offset Calculator | Faizan Javaid</title>
+  <meta name="description" content="Translate a page number and page size into SQL LIMIT and OFFSET values and check the first and last records on that page.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/pagination-offset.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0800" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>SQL Pagination Offset Calculator</h1>
+    <p>Translate a page number and page size into SQL LIMIT and OFFSET values and check the first and last records on that page.</p>
+    <form id="tool" data-tool="pageOffset" autocomplete="off" onsubmit="return false">
+      <label>Total matching rows
+        <input name="rowCount" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Rows per page
+        <input name="pageSize" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Page number, starting at 1
+        <input name="pageNumber" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With 53 records and 20 per page, page 3 skips 40 rows and returns rows 41 through 53. The SQL clause is LIMIT 20 OFFSET 40.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter whole numbers up to 999,999,999. Use a positive page size and page number. Count rows with the same filters as your query. Use a stable sort order with a unique tie breaker. Results assume a fixed dataset. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

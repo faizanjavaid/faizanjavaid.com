@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP Upload Limit Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate PHP request limits for multiple files using the size of each file, the file count and extra space for form data.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/php-upload-limits.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0800" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>PHP Upload Limit Calculator</h1>
+    <p>Estimate PHP request limits for multiple files using the size of each file, the file count and extra space for form data.</p>
+    <form id="tool" data-tool="uploadLimits" autocomplete="off" onsubmit="return false">
+      <label>Largest file size (MiB)
+        <input name="perFile" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Maximum files per request
+        <input name="fileCount" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Extra space for form fields and boundaries (MiB)
+        <input name="extraSpace" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Three files of 8 MiB need 24 MiB of file space. With 2 MiB reserved for other fields and multipart boundaries, the example gives post_max_size = 26M and upload_max_filesize = 8M.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter positive whole numbers up to nine digits. This planner caps total requests at 2,047 MiB. The reserve depends on the form. Check proxy limits, hosting allowances and Laravel validation separately. The output is a configuration example only. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

@@ -688,6 +688,59 @@ function identifierCases() {
     '\nCONSTANT_CASE: ' + words.join('_').toUpperCase();
 }
 
+function uploadLimits() {
+  const size = count('perFile', 'MiB');
+  const files = count('fileCount', 'file');
+  const overhead = count('extraSpace', 'MiB');
+  if (!size || !files || !overhead) throw new Error('Use positive sizes, file counts and extra space.');
+  const total = size * files + overhead;
+  if (total > 2047) throw new Error('Keep the full request at or below 2,047 MiB.');
+  return 'File payload: ' + (size * files) + ' MiB\n' +
+    'upload_max_filesize = ' + size + 'M\npost_max_size = ' + total + 'M\nmax_file_uploads = ' + files;
+}
+
+function pageOffset() {
+  const total = count('rowCount', 'row');
+  const size = count('pageSize', 'row');
+  const page = count('pageNumber', 'page');
+  if (!size || !page) throw new Error('Page size and page number must be positive.');
+  const pages = Math.ceil(total / size);
+  if (!total) return 'No rows to display. Total pages: 0';
+  if (page > pages) throw new Error('Last available page: ' + pages);
+  const skip = (page - 1) * size;
+  return 'LIMIT ' + size + ' OFFSET ' + skip + '\nRows: ' + (skip + 1) +
+    ' to ' + Math.min(skip + size, total) + '\nTotal pages: ' + pages;
+}
+
+function valueToCost() {
+  const value = cents('grossValue');
+  const cost = cents('customerCost');
+  if (!cost) throw new Error('Enter a positive acquisition cost.');
+  return 'LTV:CAC ratio: ' + hundredths(value * 100, cost) +
+    ':1\nLifetime gross profit after acquisition: ' + ((value - cost) / 100).toFixed(2);
+}
+
+function salesOutstanding() {
+  const receivables = cents('openInvoices');
+  const credit = cents('creditSales');
+  const days = count('periodDays', 'day');
+  if (!credit) throw new Error('Enter positive net credit sales.');
+  if (!days || days > 366) throw new Error('Use 1 to 366 days.');
+  // Multiply in BigInt to retain cents for large balances over long periods.
+  const scaled = BigInt(receivables) * BigInt(days) * 100n;
+  const divisor = BigInt(credit);
+  const rounded = (scaled + divisor / 2n) / divisor;
+  return 'Days sales outstanding: ' + (rounded / 100n) + '.' +
+    String(rounded % 100n).padStart(2, '0') + ' days';
+}
+
+function impressionCost() {
+  const spend = cents('mediaSpend');
+  const impressions = count('adViews', 'impression');
+  if (!impressions) throw new Error('Enter at least one impression.');
+  return 'Cost per 1,000 impressions: ' + hundredths(spend * 1000, impressions);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -697,7 +750,8 @@ const actions = {
   campaignUrl, payback, workingDays, unitPrice, escapeHtml,
   queryPairs, lifetimeValue, orderValue, linesToJson, clickCost,
   retention, reorderPoint, clickRate, fluidType, jsonToCsv,
-  feeGrossUp, downtimeBudget, compareLists, inventoryTurns, identifierCases
+  feeGrossUp, downtimeBudget, compareLists, inventoryTurns, identifierCases,
+  uploadLimits, pageOffset, valueToCost, salesOutstanding, impressionCost
 };
 function clearResult() {
   output.textContent = '';

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Days Sales Outstanding Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate how long customers take to pay by comparing outstanding receivables with net credit sales over a reporting period.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/days-sales-outstanding.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0800" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Days Sales Outstanding Calculator</h1>
+    <p>Estimate how long customers take to pay by comparing outstanding receivables with net credit sales over a reporting period.</p>
+    <form id="tool" data-tool="salesOutstanding" autocomplete="off" onsubmit="return false">
+      <label>Closing accounts receivable
+        <input name="openInvoices" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Net credit sales for the period
+        <input name="creditSales" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Days in the period
+        <input name="periodDays" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>For 15,000 still owed on 90,000 of net credit sales over 90 days, the estimate is 15 days. Divide 15,000 by 90,000 and multiply by 90.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency with up to nine whole digits and two decimals. Exclude cash sales and use positive net credit sales. Choose 1 to 366 whole days. This closing-balance estimate can fluctuate with seasonality and may exceed the reporting period. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

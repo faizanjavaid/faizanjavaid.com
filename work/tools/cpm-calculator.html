@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost Per Thousand Impressions Calculator | Faizan Javaid</title>
+  <meta name="description" content="Calculate average CPM from advertising spend and impressions across one campaign or a group of campaigns.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/cpm-calculator.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0800" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Cost Per Thousand Impressions Calculator</h1>
+    <p>Calculate average CPM from advertising spend and impressions across one campaign or a group of campaigns.</p>
+    <form id="tool" data-tool="impressionCost" autocomplete="off" onsubmit="return false">
+      <label>Total advertising spend
+        <input name="mediaSpend" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Total impressions
+        <input name="adViews" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A campaign costing 240 for 80,000 impressions costs 3.00 per thousand. To combine campaigns, sum spend and impressions before dividing.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency and one reporting period. Enter up to nine whole digits and two decimal places for spend, and 1 to 999,999,999 whole impressions. Count repeat displays. Results round to two decimal places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

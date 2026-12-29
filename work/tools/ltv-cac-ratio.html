@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LTV to CAC Ratio Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare lifetime gross profit per customer with the cost of acquiring that customer and see how much remains after acquisition.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/ltv-cac-ratio.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261229-0800" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>LTV to CAC Ratio Calculator</h1>
+    <p>Compare lifetime gross profit per customer with the cost of acquiring that customer and see how much remains after acquisition.</p>
+    <form id="tool" data-tool="valueToCost" autocomplete="off" onsubmit="return false">
+      <label>Lifetime gross profit per customer
+        <input name="grossValue" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Acquisition cost per customer
+        <input name="customerCost" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A customer generating 900 in lifetime gross profit at a cost of 300 has a 3.00:1 ratio. That leaves 600 before overhead.</p>
+    <h2>Input guidelines</h2>
+    <p>Use the same customer cohort and currency. Deduct direct service costs from lifetime revenue before entering it. Use a positive acquisition cost. Enter up to nine whole digits and two decimal places. Ratios round to two places. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
