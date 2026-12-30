@@ -1034,6 +1034,56 @@ function channelPrice() {
     '\nDistributor pays supplier at most: ' + (supplier / 100).toFixed(2);
 }
 
+function indexBudget() {
+  const limit = count('keyLimit', 'byte');
+  const other = count('otherBytes', 'byte');
+  const length = count('columnChars', 'character');
+  if (!limit || !length) throw new Error('Use a positive byte limit and column length.');
+  const used = other + length * 4;
+  return 'Maximum utf8mb4 characters: ' + Math.max(0, Math.floor((limit - other) / 4)) +
+    '\nEstimated key size: ' + used + ' bytes\n' +
+    (used > limit ? 'Over budget by ' + (used - limit) : 'Bytes left: ' + (limit - used));
+}
+
+function staggerTime() {
+  const items = count('itemTotal', 'element');
+  const duration = count('durationMs', 'millisecond');
+  const interval = count('staggerMs', 'millisecond');
+  if (!items || items > 1000000) throw new Error('Enter 1 to 1,000,000 elements.');
+  const delay = (items - 1) * interval;
+  return 'Last animation starts: ' + delay + ' ms\nSequence ends: ' +
+    (delay + duration) + ' ms';
+}
+
+function burnMultiple() {
+  const burn = cents('netBurn');
+  const growth = cents('endArr') - cents('startArr');
+  if (growth <= 0) throw new Error('ARR must grow for a meaningful burn multiple.');
+  return 'Net new ARR: ' + (growth / 100).toFixed(2) +
+    '\nBurn multiple: ' + hundredths(burn * 100, growth) + '×';
+}
+
+function projectHours() {
+  const budget = cents('fixedQuote');
+  const expenses = cents('outsideCosts');
+  const rate = cents('hourlyCost');
+  if (!rate) throw new Error('Enter a positive hourly rate.');
+  if (expenses > budget) throw new Error('Costs exceed the project fee.');
+  const available = budget - expenses;
+  const hours = Math.floor(available / rate);
+  return 'Full hours available: ' + hours + '\nBudget left after full hours: ' +
+    ((available % rate) / 100).toFixed(2);
+}
+
+function clickToOpen() {
+  const opens = count('openedEmails', 'opener');
+  const clicks = count('clickingReaders', 'reader');
+  if (!opens) throw new Error('Enter at least one unique opener.');
+  if (clicks > opens) throw new Error('Clicking readers exceed recorded openers.');
+  return 'Click-to-open rate: ' + hundredths(clicks * 10000, opens) +
+    '%\nOpeners without a click: ' + (opens - clicks);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -1049,7 +1099,8 @@ const actions = {
   laravelPaths, pdoList, annualSavings, utilization, cartAbandonment,
   formCapacity, imageCandidate, ruleOfForty, projectEstimate, refundRates,
   poolSize, batchTiming, trialTarget, minimumRoas, sellThrough,
-  cronMinutes, boxSizing, salesVelocity, arrPerEmployee, channelPrice
+  cronMinutes, boxSizing, salesVelocity, arrPerEmployee, channelPrice,
+  indexBudget, staggerTime, burnMultiple, projectHours, clickToOpen
 };
 function clearResult() {
   output.textContent = '';

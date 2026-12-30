@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixed-Price Project Hours Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find how many full working hours a fixed client fee covers after project expenses and see the budget left for partial hours.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/project-budget-hours.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Fixed-Price Project Hours Calculator</h1>
+    <p>Find how many full working hours a fixed client fee covers after project expenses and see the budget left for partial hours.</p>
+    <form id="tool" data-tool="projectHours" autocomplete="off" onsubmit="return false">
+      <label>Agreed project fee
+        <input name="fixedQuote" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Expenses and reserved contingency
+        <input name="outsideCosts" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Required hourly rate
+        <input name="hourlyCost" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A fee of 2,000 minus 230 in expenses leaves 1,770. At 80 per hour, the project covers 22 full hours with 10 remaining.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency and up to two decimals. Exclude sales taxes. Include outside services and any amount you want to set aside in expenses. Costs cannot exceed the fee. Use a positive hourly rate that covers your overhead and income goal. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

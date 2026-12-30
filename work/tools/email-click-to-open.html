@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Click-to-Open Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Measure the percentage of unique email openers who clicked a link and count readers who opened without clicking.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/email-click-to-open.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Email Click-to-Open Rate Calculator</h1>
+    <p>Measure the percentage of unique email openers who clicked a link and count readers who opened without clicking.</p>
+    <form id="tool" data-tool="clickToOpen" autocomplete="off" onsubmit="return false">
+      <label>Unique recipients who opened
+        <input name="openedEmails" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Unique openers who clicked
+        <input name="clickingReaders" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>If 35 of 400 openers click, the click-to-open rate is 8.75%. The other 365 openers did not click.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one campaign and reporting window. Count each opener once, including only clicks from that group. Use whole counts with at least one opener. Automated image loads and link checks can affect recorded engagement. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

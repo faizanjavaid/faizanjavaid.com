@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Staggered Animation Time Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find when the last element starts and when a staggered CSS animation finishes for a list of equally timed elements.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/css-stagger-time.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>CSS Staggered Animation Time Calculator</h1>
+    <p>Find when the last element starts and when a staggered CSS animation finishes for a list of equally timed elements.</p>
+    <form id="tool" data-tool="staggerTime" autocomplete="off" onsubmit="return false">
+      <label>Number of elements
+        <input name="itemTotal" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Duration per element (ms)
+        <input name="durationMs" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Delay between starts (ms)
+        <input name="staggerMs" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Five cards with a 75 ms stagger start at 0, 75, 150, 225 and 300 ms. With a duration of 400 ms each, the last card finishes at 700 ms.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter 1 to 1,000,000 elements and nonnegative whole milliseconds. The first animation starts at zero. Each item plays once with the same duration. This estimates the timeline before browser scheduling delays or reduced-motion overrides. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

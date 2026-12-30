@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MySQL utf8mb4 Index Size Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate the maximum length of a utf8mb4 column in a MySQL index and check whether a planned key fits its byte limit.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/mysql-index-size.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1958" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>MySQL utf8mb4 Index Size Calculator</h1>
+    <p>Estimate the maximum length of a utf8mb4 column in a MySQL index and check whether a planned key fits its byte limit.</p>
+    <form id="tool" data-tool="indexBudget" autocomplete="off" onsubmit="return false">
+      <label>Index key limit in bytes
+        <input name="keyLimit" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Bytes used by other key parts
+        <input name="otherBytes" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Indexed characters in this column
+        <input name="columnChars" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With 767 bytes and no other columns, 191 characters need at most 764 bytes. A 192nd character could take the total to 768, one byte over.</p>
+    <h2>Input guidelines</h2>
+    <p>Use whole numbers, a positive limit and a positive indexed length. Enter zero for other parts on a single-column index. This estimates four bytes per character. Check your own engine, page size, row format and column limits before changing a Laravel migration. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
