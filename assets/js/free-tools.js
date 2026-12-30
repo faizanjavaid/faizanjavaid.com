@@ -974,6 +974,66 @@ function sellThrough() {
     '%\nUnits remaining: ' + (available - sold);
 }
 
+function cronMinutes() {
+  const step = count('minuteStep', 'minute');
+  if (!step || step > 59) throw new Error('Enter a step from 1 to 59 minutes.');
+  const marks = [];
+  for (let minute = 0; minute < 60; minute += step) {
+    marks.push(':' + String(minute).padStart(2, '0'));
+  }
+  const gap = 60 % step || step;
+  return '*/' + step + ' * * * *\nMinutes each hour: ' + marks.join(', ') +
+    '\nGap to next hour: ' + gap + ' min\nRuns per 24 hours: ' + marks.length * 24 +
+    (gap === step ? '\nEven spacing.' : '\nUneven spacing at the hour boundary.');
+}
+
+function boxSizing() {
+  const width = cents('declaredWidth');
+  const padding = cents('sidePadding');
+  const border = cents('sideBorder');
+  const extra = 2 * (padding + border);
+  const px = value => (value / 100).toFixed(2) + ' px';
+  return 'content-box: ' + px(width + extra) + ' outer, ' + px(width) + ' content\n' +
+    'border-box: ' + px(Math.max(width, extra)) + ' outer, ' +
+    px(Math.max(0, width - extra)) + ' content';
+}
+
+function salesVelocity() {
+  const deals = count('opportunities', 'deal');
+  const value = cents('dealValue');
+  const rate = cents('winPercent');
+  const days = count('cycleDays', 'day');
+  if (!days || rate > 10000) throw new Error('Use a positive cycle and a win rate up to 100%.');
+  // Multiply before rounding to preserve fractional expected wins.
+  const weighted = BigInt(deals) * BigInt(value) * BigInt(rate);
+  const divisor = BigInt(days) * 10000n;
+  const daily = (weighted + divisor / 2n) / divisor;
+  return 'Expected wins: ' + hundredths(deals * rate, 100) +
+    '\nRevenue per day: ' + (daily / 100n) + '.' + String(daily % 100n).padStart(2, '0');
+}
+
+function arrPerEmployee() {
+  const arr = cents('recurringRevenue');
+  const people = cents('equivalentStaff');
+  if (!people) throw new Error('Enter a positive team size.');
+  return 'ARR per FTE: ' + hundredths(arr * 100, people);
+}
+
+function channelPrice() {
+  const retail = cents('retailPrice');
+  const retailer = cents('retailMargin');
+  const distributor = cents('distributionMargin');
+  if (!retail || retailer >= 10000 || distributor >= 10000) {
+    throw new Error('Use a positive retail price and margins below 100%.');
+  }
+  // Round down at each handoff to protect each buyer’s margin.
+  const wholesale = Math.floor(retail * (10000 - retailer) / 10000);
+  const supplier = Math.floor(wholesale * (10000 - distributor) / 10000);
+  if (!supplier) throw new Error('No positive supplier price fits these margins at two decimals.');
+  return 'Retailer pays at most: ' + (wholesale / 100).toFixed(2) +
+    '\nDistributor pays supplier at most: ' + (supplier / 100).toFixed(2);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -988,7 +1048,8 @@ const actions = {
   queueTimeout, gridWidth, quickRatio, targetPrice, leadCost,
   laravelPaths, pdoList, annualSavings, utilization, cartAbandonment,
   formCapacity, imageCandidate, ruleOfForty, projectEstimate, refundRates,
-  poolSize, batchTiming, trialTarget, minimumRoas, sellThrough
+  poolSize, batchTiming, trialTarget, minimumRoas, sellThrough,
+  cronMinutes, boxSizing, salesVelocity, arrPerEmployee, channelPrice
 };
 function clearResult() {
   output.textContent = '';

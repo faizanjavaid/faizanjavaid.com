@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS ARR per Employee Calculator | Faizan Javaid</title>
+  <meta name="description" content="Divide annual recurring revenue by full-time equivalents to compare subscription revenue per employee across teams or reporting dates.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/arr-per-employee.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>SaaS ARR per Employee Calculator</h1>
+    <p>Divide annual recurring revenue by full-time equivalents to compare subscription revenue per employee across teams or reporting dates.</p>
+    <form id="tool" data-tool="arrPerEmployee" autocomplete="off" onsubmit="return false">
+      <label>Annual recurring revenue (ARR)
+        <input name="recurringRevenue" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Full-time equivalent employees (FTEs)
+        <input name="equivalentStaff" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>An ARR of 900,000 with seven full-time employees and one half-time employee gives 900,000 ÷ 7.5 = 120,000 per FTE.</p>
+    <h2>Input guidelines</h2>
+    <p>Use a single currency and one reporting date. Exclude setup fees and other one-time sales. Convert part-time hours into fractions of a full schedule. Enter nonnegative ARR and positive FTEs with up to two decimal places. Enter up to nine whole digits per field. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

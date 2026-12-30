@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Box Model Width Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare content-box and border-box widths to see how horizontal padding and borders affect the space an element occupies.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/css-box-model.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>CSS Box Model Width Calculator</h1>
+    <p>Compare content-box and border-box widths to see how horizontal padding and borders affect the space an element occupies.</p>
+    <form id="tool" data-tool="boxSizing" autocomplete="off" onsubmit="return false">
+      <label>CSS width (px)
+        <input name="declaredWidth" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Padding on each side (px)
+        <input name="sidePadding" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Border on each side (px)
+        <input name="sideBorder" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A 300 px width with 16 px padding and a 2 px border on each side adds 36 px. The outer width is 336 px with content-box. With border-box, the content gets 264 px.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter nonnegative pixel values with up to two decimals. Assume equal left and right sides and no margins, scrollbars, flex adjustments or min/max constraints. Content width stops at zero when the edges exceed the declared width. Enter up to nine whole digits per field. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

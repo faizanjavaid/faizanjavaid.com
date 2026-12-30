@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Pipeline Velocity Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate the daily value of deals moving through your pipeline using qualified opportunities, deal size, win rate and sales cycle length.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/sales-velocity.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Sales Pipeline Velocity Calculator</h1>
+    <p>Estimate the daily value of deals moving through your pipeline using qualified opportunities, deal size, win rate and sales cycle length.</p>
+    <form id="tool" data-tool="salesVelocity" autocomplete="off" onsubmit="return false">
+      <label>Qualified opportunities
+        <input name="opportunities" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Average deal value
+        <input name="dealValue" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Win rate (%)
+        <input name="winPercent" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Average sales cycle in whole days
+        <input name="cycleDays" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With 40 opportunities worth 1,500 each, a 25% win rate gives 10 expected wins. Dividing 15,000 by a 30-day cycle gives 500 per day.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one sales segment and currency. Enter whole opportunity counts, a positive whole cycle length and a win rate from 0 to 100. Deal size and rate accept up to two decimals. This estimates deal value per day before collection delays. Enter up to nine whole digits per field. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

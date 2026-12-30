@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wholesale and Distributor Price Calculator | Faizan Javaid</title>
+  <meta name="description" content="Work backwards from a shelf price to find the highest wholesale and supplier prices that preserve retailer and distributor margins.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/wholesale-price.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-1400" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Wholesale and Distributor Price Calculator</h1>
+    <p>Work backwards from a shelf price to find the highest wholesale and supplier prices that preserve retailer and distributor margins.</p>
+    <form id="tool" data-tool="channelPrice" autocomplete="off" onsubmit="return false">
+      <label>Retail price excluding tax
+        <input name="retailPrice" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Retailer gross margin (%)
+        <input name="retailMargin" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Distributor gross margin (%)
+        <input name="distributionMargin" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>At a shelf price of 100, a retailer seeking 40% margin can pay 60. A distributor selling at 60 and seeking 25% margin can pay the supplier 45.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency, a positive retail price and margins from 0 to 99.99%. Each margin is a share of that seller’s selling price. Enter up to two decimals. Each purchase ceiling rounds down to cents. Assume no extra fees, tax or freight. Enter up to nine whole digits per field. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
