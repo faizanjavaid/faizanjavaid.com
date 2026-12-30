@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Sell-Through Rate Calculator | Faizan Javaid</title>
+  <meta name="description" content="Measure the percentage of available stock sold during a period and see how many units remain after deliveries and sales.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/inventory-sell-through.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0803" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Inventory Sell-Through Rate Calculator</h1>
+    <p>Measure the percentage of available stock sold during a period and see how many units remain after deliveries and sales.</p>
+    <form id="tool" data-tool="sellThrough" autocomplete="off" onsubmit="return false">
+      <label>Units at the start
+        <input name="openingStock" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Units received during the period
+        <input name="stockReceived" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Net units sold
+        <input name="stockSold" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>Start with 80 units and receive 20 more. Selling 65 of those 100 units gives a 65% sell-through rate and leaves 35 units.</p>
+    <h2>Input guidelines</h2>
+    <p>Use whole counts for one product and period. Subtract restocked returns from units sold. Assume no transfers, losses or other adjustments. Available stock must be positive and sales cannot exceed it. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

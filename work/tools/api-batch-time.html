@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Rate Limit Batch Calculator | Faizan Javaid</title>
+  <meta name="description" content="Plan a batch of API calls under a fixed request limit and find when the final group of requests can start.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/api-batch-time.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0803" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>API Rate Limit Batch Calculator</h1>
+    <p>Plan a batch of API calls under a fixed request limit and find when the final group of requests can start.</p>
+    <form id="tool" data-tool="batchTiming" autocomplete="off" onsubmit="return false">
+      <label>Total requests
+        <input name="requests" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Requests allowed per window
+        <input name="quota" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Window duration in seconds
+        <input name="windowSeconds" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With 250 requests and 100 allowed every 60 seconds, send 100 at the start, 100 after 60 seconds and 50 after 120 seconds.</p>
+    <h2>Input guidelines</h2>
+    <p>Enter positive whole numbers. Assume a fresh fixed window, immediate bursts and no other clients. This estimates the start of the last batch. Sliding limits, retries and network time can change completion time. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

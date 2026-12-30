@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break-Even ROAS Calculator | Faizan Javaid</title>
+  <meta name="description" content="Find the minimum return on ad spend needed to cover variable costs and the most you can spend to acquire one order.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/break-even-roas.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0803" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Break-Even ROAS Calculator</h1>
+    <p>Find the minimum return on ad spend needed to cover variable costs and the most you can spend to acquire one order.</p>
+    <form id="tool" data-tool="minimumRoas" autocomplete="off" onsubmit="return false">
+      <label>Revenue per order after discounts
+        <input name="orderRevenue" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Variable cost per order excluding ads
+        <input name="variableCosts" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>An order worth 100 with 60 in variable costs leaves 40 for advertising. Dividing 100 by 40 gives a break-even return of 2.50×.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one currency and up to two decimals. Include product, shipping and payment costs. Revenue must exceed costs. The return rounds up to the next hundredth when needed. Fixed overhead and future purchases are excluded. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

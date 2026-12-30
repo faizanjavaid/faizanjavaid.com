@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS Free Trial Signup Calculator | Faizan Javaid</title>
+  <meta name="description" content="Work backwards from a paid subscriber goal and a trial conversion rate to estimate how many free trials to attract.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/trial-signup-goal.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0803" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>SaaS Free Trial Signup Calculator</h1>
+    <p>Work backwards from a paid subscriber goal and a trial conversion rate to estimate how many free trials to attract.</p>
+    <form id="tool" data-tool="trialTarget" autocomplete="off" onsubmit="return false">
+      <label>New paying subscribers wanted
+        <input name="paidGoal" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Trial-to-paid conversion rate (%)
+        <input name="trialPercent" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>At a 12% conversion rate, 50 new subscribers require 50 ÷ 0.12 = 416.67 trials. Round up to 417 signups.</p>
+    <h2>Input guidelines</h2>
+    <p>Use a whole target including zero and a rate from 0.01 to 100 with up to two decimals. Base the rate on trials that had enough time to convert. The estimate assumes a steady rate and does not guarantee signups. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>

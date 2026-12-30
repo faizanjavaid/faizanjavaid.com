@@ -925,6 +925,55 @@ function refundRates() {
     '%\nSales after refunds: ' + ((sales - refunds) / 100).toFixed(2);
 }
 
+function poolSize() {
+  const memory = count('totalMemory', 'MiB');
+  const reserve = count('reservedMemory', 'MiB');
+  const worker = count('workerMemory', 'MiB');
+  if (!worker || reserve >= memory) throw new Error('Use a positive worker size and reserve less than total memory.');
+  const available = memory - reserve;
+  const workers = Math.floor(available / worker);
+  return 'Memory budget: ' + available + ' MiB\n' + (workers
+    ? 'Worker capacity: ' + workers + '\nUnused memory: ' + (available % worker) + ' MiB'
+    : 'No worker fits this budget.');
+}
+
+function batchTiming() {
+  const requests = count('requests', 'request');
+  const quota = count('quota', 'request');
+  const seconds = count('windowSeconds', 'second');
+  if (!requests || !quota || !seconds) throw new Error('Use positive requests, quota and window length.');
+  const windows = Math.ceil(requests / quota);
+  return 'Windows needed: ' + windows + '\nLast batch starts after ' +
+    BigInt(windows - 1) * BigInt(seconds) + ' seconds\nRequests in last batch: ' +
+    (requests - (windows - 1) * quota);
+}
+
+function trialTarget() {
+  const goal = count('paidGoal', 'subscriber');
+  const rate = cents('trialPercent');
+  if (!rate || rate > 10000) throw new Error('Use a conversion rate from 0.01 to 100%.');
+  return 'Trials needed: ' + Math.ceil(goal * 10000 / rate);
+}
+
+function minimumRoas() {
+  const sales = cents('orderRevenue');
+  const costs = cents('variableCosts');
+  if (!sales || costs >= sales) throw new Error('Revenue must exceed variable costs.');
+  const contribution = sales - costs;
+  const minimum = Math.ceil(sales * 100 / contribution);
+  return 'Maximum ad spend per order: ' + (contribution / 100).toFixed(2) +
+    '\nBreak-even ROAS (rounded up): ' + (minimum / 100).toFixed(2) + '×';
+}
+
+function sellThrough() {
+  const available = count('openingStock', 'unit') + count('stockReceived', 'unit');
+  const sold = count('stockSold', 'unit');
+  if (!available) throw new Error('Enter at least one available unit.');
+  if (sold > available) throw new Error('Sold units exceed available stock.');
+  return 'Sell-through: ' + hundredths(sold * 10000, available) +
+    '%\nUnits remaining: ' + (available - sold);
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -938,7 +987,8 @@ const actions = {
   uploadLimits, pageOffset, valueToCost, salesOutstanding, impressionCost,
   queueTimeout, gridWidth, quickRatio, targetPrice, leadCost,
   laravelPaths, pdoList, annualSavings, utilization, cartAbandonment,
-  formCapacity, imageCandidate, ruleOfForty, projectEstimate, refundRates
+  formCapacity, imageCandidate, ruleOfForty, projectEstimate, refundRates,
+  poolSize, batchTiming, trialTarget, minimumRoas, sellThrough
 };
 function clearResult() {
   output.textContent = '';

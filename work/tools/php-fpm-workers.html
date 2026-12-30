@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP-FPM Worker Capacity Calculator | Faizan Javaid</title>
+  <meta name="description" content="Estimate how many PHP-FPM workers fit in memory after reserving space for the operating system, database and other services.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/php-fpm-workers.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20261230-0803" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>PHP-FPM Worker Capacity Calculator</h1>
+    <p>Estimate how many PHP-FPM workers fit in memory after reserving space for the operating system, database and other services.</p>
+    <form id="tool" data-tool="poolSize" autocomplete="off" onsubmit="return false">
+      <label>Total memory (MiB)
+        <input name="totalMemory" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Memory reserved for other uses (MiB)
+        <input name="reservedMemory" inputmode="numeric" maxlength="24" required>
+      </label>
+      <label>Memory per busy worker (MiB)
+        <input name="workerMemory" inputmode="numeric" maxlength="24" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>With 4,096 MiB total and 1,024 MiB reserved, 3,072 MiB remain. At 80 MiB per worker, 38 workers fit with 32 MiB left.</p>
+    <h2>Input guidelines</h2>
+    <p>Use whole MiB and a positive worker size measured under representative load. Include a safety buffer in the reserve. This is a memory ceiling for one pool. CPU, shared memory and database connections can change a practical pm.max_children setting. Use up to nine whole digits per input. Your input stays in this browser.</p>
+  </main>
+</body>
+</html>
