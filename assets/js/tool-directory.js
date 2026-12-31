@@ -14,12 +14,17 @@ const tools = Array.from(document.querySelectorAll('#tools li'), item => ({
 }));
 let selected = 'All';
 
+// Match financial abbreviations as words so FTE does not match "after".
+const acronyms = new Set(['fte', 'arr', 'mrr', 'arpu', 'ltv', 'cac', 'nrr', 'grr']);
+
 function filterTools() {
   const words = normalize(search.value).split(' ');
+  const terms = words.map(word => acronyms.has(word) ? new RegExp('\\b' + word + '\\b') : word);
   let visible = 0;
   for (const tool of tools) {
     const inCategory = selected === 'All' || selected === tool.category;
-    tool.item.hidden = !inCategory || !words.every(word => tool.text.includes(word));
+    const matches = terms.every(term => typeof term === 'string' ? tool.text.includes(term) : term.test(tool.text));
+    tool.item.hidden = !inCategory || !matches;
     if (!tool.item.hidden) visible++;
   }
   for (const button of categories.children) {

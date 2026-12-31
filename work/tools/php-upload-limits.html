@@ -34,6 +34,8 @@
     <p>Three files of 8 MiB need 24 MiB of file space. With 2 MiB reserved for other fields and multipart boundaries, the example gives post_max_size = 26M and upload_max_filesize = 8M.</p>
     <h2>Input guidelines</h2>
     <p>Enter positive whole numbers up to nine digits. This planner caps total requests at 2,047 MiB. The reserve depends on the form. Check proxy limits, hosting allowances and Laravel validation separately. The output is a configuration example only. Your input stays in this browser.</p>
+    <h2>What happens after the upload?</h2>
+    <p>If the file reaches Laravel but a queued import starts twice, compare the <a href="/work/tools/laravel-queue-timeout.html">job timeout with retry_after</a>. For slow web requests during concurrent uploads, check <a href="/work/tools/php-fpm-workers.html">PHP-FPM worker capacity</a>.</p>
   </main>
 </body>
 </html>

@@ -34,6 +34,8 @@
     <p>With 4,096 MiB total and 1,024 MiB reserved, 3,072 MiB remain. At 80 MiB per worker, 38 workers fit with 32 MiB left.</p>
     <h2>Input guidelines</h2>
     <p>Use whole MiB and a positive worker size measured under representative load. Include a safety buffer in the reserve. This is a memory ceiling for one pool. CPU, shared memory and database connections can change a practical pm.max_children setting. Use up to nine whole digits per input. Your input stays in this browser.</p>
+    <h2>Which workers are busy?</h2>
+    <p>PHP-FPM handles web requests. Laravel queue workers run as separate processes. If both share a server, reserve memory for the queue workers above. For jobs that run twice, check the <a href="/work/tools/laravel-queue-timeout.html">Laravel queue timeout and retry interval</a>.</p>
   </main>
 </body>
 </html>

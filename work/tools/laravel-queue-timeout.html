@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laravel Queue Timeout Checker | Faizan Javaid</title>
-  <meta name="description" content="Compare a Laravel job timeout with retry_after to see how much time the worker has to exit before a retry.">
+  <title>Laravel Queue Timeout vs retry_after Checker | Faizan Javaid</title>
+  <meta name="description" content="Compare Laravel queue:work --timeout with retry_after for Redis and database queues. Calculate the gap and spot settings that risk duplicate jobs.">
   <link rel="canonical" href="https://faizanjavaid.com/work/tools/laravel-queue-timeout.html">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/style.css?v=3">
   <link rel="stylesheet" href="/assets/css/free-tools.css">
-  <script src="/assets/js/free-tools.js?v=20261229-1404" defer></script>
+  <script src="/assets/js/free-tools.js?v=20261231-0801" defer></script>
 </head>
 <body>
   <main class="container tools">
     <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
     <h1>Laravel Queue Timeout Checker</h1>
-    <p>Compare a Laravel job timeout with retry_after to see how much time the worker has to exit before a retry.</p>
+    <p>Can another worker pick up the same job before the first worker exits? Compare the effective timeout with retry_after for a Laravel Redis or database queue.</p>
     <form id="tool" data-tool="queueTimeout" autocomplete="off" onsubmit="return false">
       <label>Effective job timeout (seconds)
         <input name="timeoutSeconds" inputmode="numeric" maxlength="24" required>
@@ -28,9 +28,14 @@
       <output id="result" aria-live="polite"></output>
     </form>
     <h2>Example</h2>
-    <p>A 60-second timeout and a 90-second retry interval leave 30 seconds for the worker to exit. Equal settings leave no buffer.</p>
+    <p>With a 60-second worker timeout and retry_after set to 90, the gap is 30 seconds. If an import job overrides the timeout to 120 seconds, another worker could pick it up 30 seconds before the first times out.</p>
+    <h2>What to check if a job runs twice</h2>
+    <p>Check the job’s <code>$timeout</code> first. If it has no override, use the worker’s <code>--timeout</code>. Compare it with <code>retry_after</code> on the active connection in <code>config/queue.php</code>. Leave several seconds between them and restart long-running workers after a configuration change. See <a href="https://laravel.com/docs/12.x/queues#job-expirations-and-timeouts">Laravel’s queue timing guide</a>.</p>
     <h2>Input guidelines</h2>
     <p>For Redis or database queues, enter positive whole seconds up to nine digits. Use the job timeout if it overrides the worker setting. Allow several seconds of buffer. This checks timing only. SQS uses a separate visibility timeout. Your input stays in this browser.</p>
+    <h2>Planning a Laravel import?</h2>
+    <p>Check the <a href="/work/tools/php-upload-limits.html">PHP upload limits</a> if the file never reaches your app. For a job that waits on an external API, estimate <a href="/work/tools/api-batch-time.html">when the last batch of requests can start</a>.</p>
+    <p>Need help with a Laravel queue? <a href="https://wa.me/923028386686">Message me on WhatsApp</a> or <a href="mailto:info@faizanjavaid.com">email me</a>.</p>
   </main>
 </body>
 </html>

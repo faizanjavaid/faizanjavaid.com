@@ -748,7 +748,9 @@ function queueTimeout() {
   if (timeout >= retry) {
     throw new Error('The timeout must be shorter than retry_after. The same job could run twice.');
   }
-  return 'Time between timeout and retry: ' + (retry - timeout) +
+  const gap = retry - timeout;
+  if (gap === 1) return 'Only 1 s before retry. Allow several seconds for the worker to exit.';
+  return 'Time between timeout and retry: ' + gap +
     ' s\nAllow several seconds for the worker to exit before retry.';
 }
 
