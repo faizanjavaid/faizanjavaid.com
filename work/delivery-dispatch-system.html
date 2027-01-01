@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delivery &amp; Dispatch System Case Study | Faizan Javaid</title>
-  <meta name="description" content="A delivery operations platform with rider assignment, route management, and real-time order tracking.">
+  <title>Delivery Dispatch Software Case Study | Faizan Javaid</title>
+  <meta name="description" content="See how I built a dispatch workflow for assigning riders, managing routes and tracking orders in real time, with an example of a reassignment.">
   <link rel="canonical" href="https://faizanjavaid.com/work/delivery-dispatch-system.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Delivery &amp; Dispatch System Case Study | Faizan Javaid">
-  <meta property="og:description" content="A delivery operations platform with rider assignment, route management, and real-time order tracking.">
+  <meta property="og:title" content="Delivery Dispatch Software Case Study | Faizan Javaid">
+  <meta property="og:description" content="See how I built a dispatch workflow for assigning riders, managing routes and tracking orders in real time, with an example of a reassignment.">
   <meta property="og:url" content="https://faizanjavaid.com/work/delivery-dispatch-system.html">
   <meta property="og:image" content="https://faizanjavaid.com/assets/img/og-image.png">
   <meta property="og:site_name" content="Faizan Javaid">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Delivery &amp; Dispatch System Case Study | Faizan Javaid">
-  <meta name="twitter:description" content="A delivery operations platform with rider assignment, route management, and real-time order tracking.">
+  <meta name="twitter:title" content="Delivery Dispatch Software Case Study | Faizan Javaid">
+  <meta name="twitter:description" content="See how I built a dispatch workflow for assigning riders, managing routes and tracking orders in real time, with an example of a reassignment.">
   <meta name="twitter:image" content="https://faizanjavaid.com/assets/img/og-image.png">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -31,7 +31,7 @@
       <header>
         <p class="eyebrow">Case study · Faizan Javaid</p>
         <h1>Delivery &amp; Dispatch System</h1>
-        <p>A delivery operations platform with rider assignment, route management, and real-time order tracking.</p>
+        <p>I built a delivery system that lets a dispatcher assign a rider, manage the route and follow the order in real time.</p>
       </header>
       <section>
         <h2>The problem</h2>
@@ -39,11 +39,12 @@
       </section>
       <section>
         <h2>The approach</h2>
-        <p>Rider assignment connects orders to the people handling them. Route management supports delivery coordination, while real-time order tracking gives the team a view of progress after dispatch.</p>
+        <p>I connected the rider assignment and route to the order. The dispatcher can follow the same order from assignment through delivery instead of matching a separate route list to tracking updates.</p>
       </section>
       <section>
-        <h2>What the platform delivers</h2>
-        <p>The system connects assignment, routing, and order tracking in a single delivery workflow.</p>
+        <h2>A reassignment test for a dispatch app</h2>
+        <p>Imagine a rider becomes unavailable before pickup. Assign the order to a second rider. The first rider’s list should lose the stop, the second rider should see it once, and the customer’s tracking link should still point to the same order.</p>
+        <p>For a new project, I’d also test a delayed status update from the first rider. The team needs to decide which updates to accept after a handoff. If you send route changes through a background job, check the <a href="/work/tools/laravel-queue-timeout.html">Laravel queue timeout and retry interval</a> to reduce the risk of duplicate processing.</p>
       </section>
     </article>
     <nav aria-label="Related case studies">
@@ -53,7 +54,9 @@
         <li><a href="/work/multi-vendor-marketplace.html">Multi-Vendor Marketplace</a></li>
       </ul>
     </nav>
-    <p><a href="/#contact">Discuss a similar project</a></p>
+    <h2>Discuss a dispatch project</h2>
+    <p>Tell me how your team assigns riders today and when you lose track of an order. I can help you scope a custom dispatch web app.</p>
+    <p><a href="https://wa.me/923028386686">Message me on WhatsApp</a> or <a href="mailto:info@faizanjavaid.com">email me</a>.</p>
   </main>
 </body>
 </html>

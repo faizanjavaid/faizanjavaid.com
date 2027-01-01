@@ -1086,6 +1086,26 @@ function clickToOpen() {
     '%\nOpeners without a click: ' + (opens - clicks);
 }
 
+function marketplaceCommission() {
+  const subtotal = cents('sellerSubtotal');
+  const discount = cents('sellerDiscount');
+  const rate = cents('platformRate');
+  if (!subtotal) throw new Error('Use a positive seller subtotal.');
+  if (discount > subtotal) throw new Error('Discount exceeds the seller subtotal.');
+  if (rate > 10000) throw new Error('Commission cannot exceed 100%.');
+
+  const payment = subtotal - discount;
+  const originalFee = Math.round(subtotal * rate / 10000);
+  const discountedFee = Math.round(payment * rate / 10000);
+  const money = value => (value / 100).toFixed(2);
+  return [
+    'Customer pays: ' + money(payment),
+    'After discount: fee ' + money(discountedFee) + ', seller receives ' + money(payment - discountedFee),
+    'Before discount: fee ' + money(originalFee) + ', seller receives ' + money(payment - originalFee),
+    'Seller gains with discount applied first: ' + money(originalFee - discountedFee)
+  ].join('\n');
+}
+
 const actions = {
   margin, breakEven, timestamp, base64, formatJson, revenue, churn, change, byteCount, urlComponent,
   roas, conversionRate, discount, fileSize, hexColor,
@@ -1102,7 +1122,8 @@ const actions = {
   formCapacity, imageCandidate, ruleOfForty, projectEstimate, refundRates,
   poolSize, batchTiming, trialTarget, minimumRoas, sellThrough,
   cronMinutes, boxSizing, salesVelocity, arrPerEmployee, channelPrice,
-  indexBudget, staggerTime, burnMultiple, projectHours, clickToOpen
+  indexBudget, staggerTime, burnMultiple, projectHours, clickToOpen,
+  marketplaceCommission
 };
 function clearResult() {
   output.textContent = '';

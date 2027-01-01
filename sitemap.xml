@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://faizanjavaid.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url><loc>https://faizanjavaid.com/work/rag-knowledge-assistant.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://faizanjavaid.com/work/multi-vendor-marketplace.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://faizanjavaid.com/work/delivery-dispatch-system.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://faizanjavaid.com/work/multi-vendor-marketplace.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://faizanjavaid.com/work/delivery-dispatch-system.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://faizanjavaid.com/work/rag-development.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/rag-evaluation-guide.html</loc></url>
-  <url><loc>https://faizanjavaid.com/work/tools/index.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://faizanjavaid.com/work/tools/index.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://faizanjavaid.com/work/tools/profit-margin.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/break-even.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/json-formatter.html</loc></url>
@@ -62,7 +62,7 @@
   <url><loc>https://faizanjavaid.com/work/tools/compare-lists.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/inventory-turnover.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/case-converter.html</loc></url>
-  <url><loc>https://faizanjavaid.com/work/tools/php-upload-limits.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://faizanjavaid.com/work/tools/php-upload-limits.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://faizanjavaid.com/work/tools/ltv-cac-ratio.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/pagination-offset.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/days-sales-outstanding.html</loc></url>
@@ -97,4 +97,5 @@
   <url><loc>https://faizanjavaid.com/work/tools/project-budget-hours.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/css-stagger-time.html</loc></url>
   <url><loc>https://faizanjavaid.com/work/tools/email-click-to-open.html</loc></url>
+  <url><loc>https://faizanjavaid.com/work/tools/marketplace-commission.html</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

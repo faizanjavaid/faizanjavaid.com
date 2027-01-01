@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PHP Upload Limit Calculator | Faizan Javaid</title>
-  <meta name="description" content="Estimate PHP request limits for multiple files using the size of each file, the file count and extra space for form data.">
+  <title>PHP Upload Limits: upload_max_filesize and post_max_size | Faizan Javaid</title>
+  <meta name="description" content="Calculate upload_max_filesize, post_max_size and max_file_uploads for a multi-file PHP form. Check what to review if a Laravel import arrives empty.">
   <link rel="canonical" href="https://faizanjavaid.com/work/tools/php-upload-limits.html">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/style.css?v=3">
@@ -34,6 +34,9 @@
     <p>Three files of 8 MiB need 24 MiB of file space. With 2 MiB reserved for other fields and multipart boundaries, the example gives post_max_size = 26M and upload_max_filesize = 8M.</p>
     <h2>Input guidelines</h2>
     <p>Enter positive whole numbers up to nine digits. This planner caps total requests at 2,047 MiB. The reserve depends on the form. Check proxy limits, hosting allowances and Laravel validation separately. The output is a configuration example only. Your input stays in this browser.</p>
+    <h2>Why does PHP receive an empty form?</h2>
+    <p>If the entire request exceeds <code>post_max_size</code>, PHP can leave both <code>$_POST</code> and <code>$_FILES</code> empty. Check the active web server settings and the proxy’s request limit. If only one large file fails, compare its size with <code>upload_max_filesize</code> and your Laravel validation rules. See the <a href="https://www.php.net/manual/en/ini.core.php#ini.post-max-size">PHP request size documentation</a>.</p>
+    <p>Missing fields in a large catalog form? Check <a href="/work/tools/php-form-capacity.html">how many form fields PHP accepts</a> or see how <a href="/work/multi-vendor-marketplace.html">seller catalogs connect to marketplace orders</a>.</p>
     <h2>What happens after the upload?</h2>
     <p>If the file reaches Laravel but a queued import starts twice, compare the <a href="/work/tools/laravel-queue-timeout.html">job timeout with retry_after</a>. For slow web requests during concurrent uploads, check <a href="/work/tools/php-fpm-workers.html">PHP-FPM worker capacity</a>.</p>
   </main>

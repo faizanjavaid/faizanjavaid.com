@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Multi-Vendor Marketplace Case Study | Faizan Javaid</title>
-  <meta name="description" content="A marketplace platform that brings vendor onboarding, product catalogs, commissions, and order management together.">
+  <title>Multi-Vendor Marketplace Development Case Study | Faizan Javaid</title>
+  <meta name="description" content="See how I connected seller onboarding, catalogs, orders and commissions in a multi-vendor marketplace, with a worked example of splitting an order.">
   <link rel="canonical" href="https://faizanjavaid.com/work/multi-vendor-marketplace.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Multi-Vendor Marketplace Case Study | Faizan Javaid">
-  <meta property="og:description" content="A marketplace platform that brings vendor onboarding, product catalogs, commissions, and order management together.">
+  <meta property="og:title" content="Multi-Vendor Marketplace Development Case Study | Faizan Javaid">
+  <meta property="og:description" content="See how I connected seller onboarding, catalogs, orders and commissions in a multi-vendor marketplace, with a worked example of splitting an order.">
   <meta property="og:url" content="https://faizanjavaid.com/work/multi-vendor-marketplace.html">
   <meta property="og:image" content="https://faizanjavaid.com/assets/img/og-image.png">
   <meta property="og:site_name" content="Faizan Javaid">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Multi-Vendor Marketplace Case Study | Faizan Javaid">
-  <meta name="twitter:description" content="A marketplace platform that brings vendor onboarding, product catalogs, commissions, and order management together.">
+  <meta name="twitter:title" content="Multi-Vendor Marketplace Development Case Study | Faizan Javaid">
+  <meta name="twitter:description" content="See how I connected seller onboarding, catalogs, orders and commissions in a multi-vendor marketplace, with a worked example of splitting an order.">
   <meta name="twitter:image" content="https://faizanjavaid.com/assets/img/og-image.png">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -31,7 +31,7 @@
       <header>
         <p class="eyebrow">Case study · Faizan Javaid</p>
         <h1>Multi-Vendor Marketplace</h1>
-        <p>A marketplace platform that brings vendor onboarding, product catalogs, commissions, and order management together.</p>
+        <p>I built a marketplace where sellers can manage their catalogs and the operator can track orders and commissions across vendors.</p>
       </header>
       <section>
         <h2>The problem</h2>
@@ -39,11 +39,12 @@
       </section>
       <section>
         <h2>The approach</h2>
-        <p>Vendor onboarding and catalog management support the seller workflow. Order orchestration connects customer purchases to the vendor side of the platform, and commission tracking connects those orders to the marketplace’s commercial model.</p>
+        <p>I started with the seller’s catalog. Each listing belongs to a vendor, so a customer purchase can be traced back to the seller responsible for each item. That connection gives the operator a way to check the commission against the order.</p>
       </section>
       <section>
-        <h2>What the platform delivers</h2>
-        <p>The platform brings seller onboarding, catalog operations, and order coordination into the same system.</p>
+        <h2>How to check a mixed order</h2>
+        <p>Consider a cart with 60 in goods from one seller and 40 from another. At a flat 10% commission, the fees are 6 and 4. If the first seller funds a 10 coupon, the operator needs a clear rule. Does that seller pay commission on 60 or 50?</p>
+        <p>Use my <a href="/work/tools/marketplace-commission.html">vendor payout calculator</a> to compare both policies. If your vendors upload large product catalogs, check the <a href="/work/tools/php-upload-limits.html">PHP upload limits</a> before planning an import.</p>
       </section>
     </article>
     <nav aria-label="Related case studies">
@@ -53,7 +54,9 @@
         <li><a href="/work/delivery-dispatch-system.html">Delivery &amp; Dispatch System</a></li>
       </ul>
     </nav>
-    <p><a href="/#contact">Discuss a similar project</a></p>
+    <h2>Planning a marketplace?</h2>
+    <p>Tell me what your vendors sell and how you split a typical order. I can help scope the catalog, checkout and payout rules for your web app.</p>
+    <p><a href="https://wa.me/923028386686">Message me on WhatsApp</a> or <a href="mailto:info@faizanjavaid.com">email me</a>.</p>
   </main>
 </body>
 </html>

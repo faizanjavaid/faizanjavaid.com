@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketplace Commission and Vendor Payout Calculator | Faizan Javaid</title>
+  <meta name="description" content="Compare seller payouts when a marketplace charges commission before or after a seller-funded coupon. See how much the discount changes each payout.">
+  <link rel="canonical" href="https://faizanjavaid.com/work/tools/marketplace-commission.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/free-tools.css">
+  <script src="/assets/js/free-tools.js?v=20270101-0804" defer></script>
+</head>
+<body>
+  <main class="container tools">
+    <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
+    <h1>Marketplace Commission and Vendor Payout Calculator</h1>
+    <p>Compare seller payouts when a marketplace charges commission before or after a seller-funded coupon. See how much the discount changes each payout.</p>
+    <form id="tool" data-tool="marketplaceCommission" autocomplete="off" onsubmit="return false">
+      <label>Seller subtotal before discount
+        <input name="sellerSubtotal" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Seller-funded discount (enter 0 if none)
+        <input name="sellerDiscount" inputmode="decimal" maxlength="24" required>
+      </label>
+      <label>Marketplace commission (%)
+        <input name="platformRate" inputmode="decimal" maxlength="24" required>
+      </label>
+      <button type="submit">Compare payouts</button>
+      <button type="reset">Reset</button>
+      <output id="result" aria-live="polite"></output>
+    </form>
+    <h2>Example</h2>
+    <p>A seller lists goods for 100 and funds a 20 discount. The customer pays 80. At 15%, commission on 80 costs 12 and leaves the seller 68. Charging 15% on the original 100 costs 15 and leaves 65.</p>
+    <h2>Input guidelines</h2>
+    <p>Use one seller’s share of an order in one currency, excluding shipping and tax. Enter a positive subtotal, a discount from zero to that subtotal and a commission from 0 to 100%. Use up to nine whole digits and two decimals. Round the fee once per seller to the nearest cent, with halves rounded up. A negative balance means the fee exceeds the payment. This example excludes platform-funded coupons, processing fees and refunds. Your input stays in this browser.</p>
+    <h2>How do you split a mixed cart?</h2>
+    <p>Allocate the coupon to each seller first, then run this calculation separately for each share. See how I approach <a href="/work/multi-vendor-marketplace.html">orders across multiple vendors</a> or check your <a href="/work/tools/profit-margin.html">profit margin</a> using the payout and your costs.</p>
+  </main>
+</body>
+</html>
