@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RAG Knowledge Assistant Case Study | Faizan Javaid</title>
-  <meta name="description" content="A document-grounded AI assistant that answers questions using an organization’s own knowledge base.">
+  <title>RAG Case Study: Answering Questions From Internal Documents | Faizan Javaid</title>
+  <meta name="description" content="See how a RAG knowledge assistant finds passages in company documents and uses them to answer employee questions. Try a sample policy question and a follow-up.">
   <link rel="canonical" href="https://faizanjavaid.com/work/rag-knowledge-assistant.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="RAG Knowledge Assistant Case Study | Faizan Javaid">
-  <meta property="og:description" content="A document-grounded AI assistant that answers questions using an organization’s own knowledge base.">
+  <meta property="og:title" content="RAG Case Study: Answering Questions From Internal Documents | Faizan Javaid">
+  <meta property="og:description" content="See how a RAG knowledge assistant finds passages in company documents and uses them to answer employee questions. Try a sample policy question and a follow-up.">
   <meta property="og:url" content="https://faizanjavaid.com/work/rag-knowledge-assistant.html">
   <meta property="og:image" content="https://faizanjavaid.com/assets/img/og-image.png">
   <meta property="og:site_name" content="Faizan Javaid">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RAG Knowledge Assistant Case Study | Faizan Javaid">
-  <meta name="twitter:description" content="A document-grounded AI assistant that answers questions using an organization’s own knowledge base.">
+  <meta name="twitter:title" content="RAG Case Study: Answering Questions From Internal Documents | Faizan Javaid">
+  <meta name="twitter:description" content="See how a RAG knowledge assistant finds passages in company documents and uses them to answer employee questions. Try a sample policy question and a follow-up.">
   <meta name="twitter:image" content="https://faizanjavaid.com/assets/img/og-image.png">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -31,19 +31,24 @@
       <header>
         <p class="eyebrow">Case study · Faizan Javaid</p>
         <h1>RAG Knowledge Assistant</h1>
-        <p>A document-grounded AI assistant that answers questions using an organization’s own knowledge base.</p>
+        <p>I built an assistant that lets employees ask questions about internal documents. It looks up relevant passages before the language model writes an answer.</p>
       </header>
       <section>
         <h2>The problem</h2>
-        <p>Employees often need answers scattered across internal documents. The assistant brings those documents into a question-and-answer workflow so people can start with the question they actually have.</p>
+        <p>A support agent might know that a returns policy exists without knowing which handbook or section to open. A keyword search for “broken item” can miss a policy that calls the same issue “damage in transit.”</p>
       </section>
       <section>
         <h2>The approach</h2>
         <p>Retrieval-augmented generation (RAG) separates finding relevant material from writing the answer. For each question, the system retrieves passages from the organization’s knowledge base and supplies them as context to the language model.</p>
       </section>
       <section>
-        <h2>What the platform delivers</h2>
-        <p>The workflow makes the knowledge base accessible through natural-language questions. Its usefulness depends on the quality and coverage of the underlying documents.</p>
+        <h2>Example: can a customer return a damaged order?</h2>
+        <p>Consider an illustrative policy that says, “Report transit damage within seven days of delivery and include a photo.” A customer received a broken item three days ago. What should the agent ask for?</p>
+        <p>A useful answer would ask for the photo and explain the seven-day window. If the agent then asks who pays return shipping, that passage alone cannot settle it. The assistant needs another source or should say the policy leaves that question open.</p>
+      </section>
+      <section>
+        <h2>How I would check the answer</h2>
+        <p>First, check whether the search returned the damage policy. If it did, compare the answer with the passage. A missing passage points to a retrieval problem. A promise of free shipping without supporting text points to a problem with the answer.</p>
       </section>
     </article>
     <nav aria-label="RAG resources">
@@ -60,7 +65,8 @@
         <li><a href="/work/delivery-dispatch-system.html">Delivery &amp; Dispatch System</a></li>
       </ul>
     </nav>
-    <p><a href="/#contact">Discuss a similar project</a></p>
+    <h2>Planning a knowledge assistant for your web app?</h2>
+    <p>Share the type of documents you use and one question your team often asks. A fictional example is enough. <a href="https://wa.me/923028386686">Message me on WhatsApp</a> or <a href="mailto:info@faizanjavaid.com">email me</a>.</p>
   </main>
 </body>
 </html>

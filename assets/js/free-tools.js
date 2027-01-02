@@ -227,6 +227,11 @@ function cssLength() {
     Number((pixels / root).toPrecision(12)) + 'rem';
 }
 
+function formatJsonArray(items) {
+  const compact = fields.namedItem('jsonLayout')?.value === 'compact';
+  return JSON.stringify(items, null, compact ? 0 : 2);
+}
+
 function csvToJson() {
   const csv = fields.namedItem('csv').value.replace(/^\uFEFF/, '');
   if (!csv.trim() || csv.length > 100000) throw new Error('Enter 1 to 100,000 characters of CSV.');
@@ -259,7 +264,7 @@ function csvToJson() {
     }
   }
   if (!records.length) throw new Error('Add a data row below the header.');
-  return JSON.stringify(records, null, 2);
+  return formatJsonArray(records);
 }
 
 function averageRevenue() {
@@ -515,7 +520,7 @@ function linesToJson() {
   const values = raw.split('\n').filter(line => line.trim());
   if (!values.length) throw new Error('Enter at least one nonblank line.');
   if (values.length > 5000) throw new Error('Use up to 5,000 nonblank lines.');
-  return JSON.stringify(values, null, 2);
+  return formatJsonArray(values);
 }
 
 function clickCost() {

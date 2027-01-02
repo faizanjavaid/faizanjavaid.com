@@ -3,29 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>List to JSON Array Converter | Faizan Javaid</title>
-  <meta name="description" content="Convert one entry per line to a JSON array of strings while preserving leading zeros, repeated values and spaces.">
+  <title>List to JSON Array Converter: One Value per Line | Faizan Javaid</title>
+  <meta name="description" content="Convert a newline-separated list to a JSON array of strings. Keep leading zeros, duplicates and spaces. Choose compact or indented output in your browser.">
   <link rel="canonical" href="https://faizanjavaid.com/work/tools/list-to-json.html">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/style.css?v=3">
   <link rel="stylesheet" href="/assets/css/free-tools.css">
-  <script src="/assets/js/free-tools.js?v=20261228-1400" defer></script>
+  <script src="/assets/js/free-tools.js?v=20270102-0800" defer></script>
 </head>
 <body>
   <main class="container tools">
     <nav><a href="/">Faizan Javaid</a><a href="/work/tools/index.html">All free tools</a></nav>
     <h1>List to JSON Array Converter</h1>
-    <p>Convert one entry per line to a JSON array of strings while preserving leading zeros, repeated values and spaces.</p>
+    <p>Paste one value per line to create a JSON array of strings. A product ID like 007 keeps its leading zeros, and a comma inside a name stays part of the name.</p>
     <form id="tool" data-tool="linesToJson" autocomplete="off" onsubmit="return false">
       <label>One value per line
         <textarea name="plainLines" rows="6" maxlength="50000" spellcheck="false" required></textarea>
+      </label>
+      <label>JSON output
+        <select name="jsonLayout">
+          <option value="pretty">Indented (easier to read)</option>
+          <option value="compact">Compact (one line)</option>
+        </select>
       </label>
       <button type="submit">Convert</button>
       <button type="reset">Reset</button>
       <output id="result" aria-live="polite"></output>
     </form>
-    <h2>Example</h2>
-    <p>Paste 007 on the first line and red,blue on the next. The result contains two strings, "007" and "red,blue". The comma stays inside the second value.</p>
+    <h2>Example: product codes and labels</h2>
+    <p>Paste these three lines and choose Compact. Both copies of 007 stay in the same order.</p>
+    <pre>007
+red,blue
+007</pre>
+    <p>Result: <code>["007","red,blue","007"]</code></p>
+    <h2>When should I use CSV instead?</h2>
+    <p>Use this converter for one column without a header. For rows with named fields like <code>id,name</code>, use the <a href="/work/tools/csv-to-json.html">CSV to JSON converter</a>. To keep just one copy of each value, <a href="/work/tools/remove-duplicate-lines.html">remove duplicate lines</a> first.</p>
     <h2>Input guidelines</h2>
     <p>Blank and whitespace-only rows are skipped. Surrounding spaces on other lines are kept. Enter up to 5,000 nonblank lines and 50,000 UTF-16 code units. Quotes and backslashes are escaped for JSON. Your input stays in this browser.</p>
   </main>
